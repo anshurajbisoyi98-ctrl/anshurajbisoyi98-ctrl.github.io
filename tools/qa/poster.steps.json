@@ -1,0 +1,8 @@
+[
+  {"viewport":[1920,1200],"reduced":false},
+  {"goto":true,"wait":8000},
+  {"name":"hide","eval":"document.querySelectorAll('main, header, .sticky-cta, .preloader').forEach(e=>e.style.visibility='hidden'); 1","sleep":600,"shot":"hero-wide"},
+  {"viewport":[900,1800],"reduced":false},
+  {"goto":true,"wait":8000},
+  {"name":"hide2","eval":"document.querySelectorAll('main, header, .sticky-cta, .preloader').forEach(e=>e.style.visibility='hidden'); 1","sleep":600,"shot":"hero-tall"}
+]

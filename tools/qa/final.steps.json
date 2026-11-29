@@ -1,0 +1,22 @@
+[
+  {"viewport":[1440,900],"reduced":false},
+  {"goto":true,"wait":6500},
+  {"name":"headings","eval":"[...document.querySelectorAll('h2,h4')].map(h=>h.textContent.trim().replace(/\\s+/g,' ').slice(0,40))"},
+  {"name":"fps-hero","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"name":"to-values","eval":"scrollTo(0,document.getElementById('values').getBoundingClientRect().top+scrollY+1200)","sleep":1500},
+  {"name":"fps-values","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"name":"to-missions","eval":"scrollTo(0,document.querySelector('.missions-pin').getBoundingClientRect().top+scrollY+700)","sleep":2000},
+  {"name":"fps-missions","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"name":"to-jet","eval":"const j=document.querySelector('.jet'); scrollTo(0, j.getBoundingClientRect().top+scrollY-200)","sleep":3000},
+  {"name":"fps-airframe","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"name":"to-world","eval":"scrollTo(0,document.getElementById('world').getBoundingClientRect().top+scrollY+400)","sleep":2000},
+  {"name":"fps-world","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"name":"to-contact","eval":"scrollTo(0,document.getElementById('contact').getBoundingClientRect().top+scrollY)","sleep":2000},
+  {"name":"fps-contact","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"viewport":[1440,900],"reduced":true},
+  {"goto":true,"wait":4000,"shot":"reduced-hero"},
+  {"name":"reduced","eval":"(async()=>{const H=document.documentElement.scrollHeight;let hidden=new Set();for(let y=0;y<H;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,60));for(const e of document.querySelectorAll('main h1,main h2,main h3,main p,main dd,main td,main li')){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const c=getComputedStyle(e);if(+c.opacity<0.99||c.visibility==='hidden')hidden.add(e.textContent.trim().slice(0,30))}}return {lenis:document.documentElement.classList.contains('lenis'), preloader:!!document.getElementById('preloader')&&getComputedStyle(document.getElementById('preloader')).display, pinned:document.querySelectorAll('.pin-spacer').length, notFullyVisible:[...hidden].slice(0,10)}})()"},
+  {"viewport":[1440,900],"reduced":false,"js":false},
+  {"goto":true,"wait":2500,"shot":"nojs-hero"},
+  {"name":"nojs","eval":"1"}
+]

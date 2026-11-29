@@ -1,0 +1,14 @@
+[
+  {"viewport":[390,844],"reduced":false},
+  {"goto":true,"wait":5500,"shot":"m01-hero"},
+  {"name":"fps","eval":"new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;performance.now()-t0<2000?requestAnimationFrame(f):r(n/2)};requestAnimationFrame(f)})"},
+  {"name":"push","eval":"scrollTo(0,1200)","sleep":1500,"shot":"m02-push"},
+  {"name":"stmt","eval":"scrollTo(0,document.getElementById('content').getBoundingClientRect().top+scrollY+500)","sleep":1500,"shot":"m03-statement"},
+  {"name":"values","eval":"scrollTo(0,document.getElementById('values').getBoundingClientRect().top+scrollY+800)","sleep":1500,"shot":"m04-values"},
+  {"name":"pass","eval":"scrollTo(0,document.querySelectorAll('.pass')[1].getBoundingClientRect().top+scrollY)","sleep":1800,"shot":"m05-pass"},
+  {"name":"air","eval":"scrollTo(0,document.querySelector('.specs').getBoundingClientRect().top+scrollY-100)","sleep":1500,"shot":"m06-specs"},
+  {"name":"world","eval":"scrollTo(0,document.getElementById('world').getBoundingClientRect().top+scrollY+20)","sleep":2000,"shot":"m07-world"},
+  {"name":"about","eval":"scrollTo(0,document.getElementById('about').getBoundingClientRect().top+scrollY)","sleep":1500,"shot":"m08-about"},
+  {"name":"contact","eval":"scrollTo(0,document.getElementById('contact').getBoundingClientRect().top+scrollY)","sleep":2000,"shot":"m09-contact"},
+  {"name":"overflow","eval":"[document.documentElement.scrollWidth, [...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>391 && !e.closest('svg,.missions-track,.world-stage')).length]"}
+]

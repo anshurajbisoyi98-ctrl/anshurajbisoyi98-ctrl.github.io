@@ -1,0 +1,122 @@
+[
+ {
+  "viewport": [
+   320,
+   640
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-320",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   375,
+   812
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-375",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   390,
+   844
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-390",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   768,
+   1024
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-768",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   1024,
+   768
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-1024",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   1280,
+   800
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-1280",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   1440,
+   900
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-1440",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ },
+ {
+  "viewport": [
+   1920,
+   1080
+  ],
+  "reduced": false
+ },
+ {
+  "goto": true,
+  "wait": 5500
+ },
+ {
+  "name": "overflow-1920",
+  "eval": "(async()=>{const H=document.documentElement.scrollHeight;const bad=new Set();let maxSW=0;for(let y=0;y<H;y+=Math.round(innerHeight*0.7)){scrollTo(0,y);await new Promise(r=>setTimeout(r,90));maxSW=Math.max(maxSW,document.documentElement.scrollWidth,document.body.scrollWidth);for(const e of document.querySelectorAll('main *, header *, footer *')){if(e.closest('svg,.missions-track,.pins,.world-stage canvas'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1&&r.bottom>0&&r.top<innerHeight){const cs=getComputedStyle(e);if(cs.visibility!=='hidden'&&cs.opacity!=='0')bad.add((e.className&&typeof e.className==='string'?e.className:e.tagName).slice(0,40)+' r='+Math.round(r.right))}}}return {iw:innerWidth,maxSW,bad:[...bad].slice(0,8)}})()"
+ }
+]

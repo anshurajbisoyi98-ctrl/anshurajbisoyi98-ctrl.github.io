@@ -1,0 +1,117 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--titanium) transparent; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--body);
+  font-variation-settings: 'wdth' 100;
+  line-height: 1.55;
+  background: var(--blackbird);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+h1, h2, h3, p, dl, dd, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--limb); color: var(--blackbird); }
+[data-ground="ivory"] ::selection { background: var(--ink); color: var(--ivory); }
+:focus-visible { outline: 2px solid var(--limb); outline-offset: 3px; }
+[data-ground="ivory"] :focus-visible { outline-color: var(--ink); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: var(--margin); top: -60px; z-index: 200; background: var(--ivory); color: var(--ink);
+        padding: 10px 14px; transition: top 200ms var(--flight); }
+.skip:focus { top: 12px; }
+
+/* Type levels */
+.display-hero, .display-xl, .display-l {
+  font-weight: 500; font-variation-settings: 'wdth' 125; font-stretch: 125%; margin: 0;
+}
+.display-hero { font-size: var(--display-hero); letter-spacing: -0.035em; line-height: .86; }
+.display-xl { font-size: var(--display-xl); letter-spacing: -0.035em; line-height: .84; }
+.display-l { font-size: var(--display-l); letter-spacing: -0.03em; line-height: .9; }
+.display-m { font-size: var(--display-m); font-weight: 400; font-variation-settings: 'wdth' 112; letter-spacing: -0.015em; line-height: 1.1; }
+.display-m .k { font-weight: 500; font-variation-settings: 'wdth' 125; font-style: normal; }
+.title { font-size: var(--title); font-weight: 500; font-variation-settings: 'wdth' 118; letter-spacing: -0.01em; line-height: 1.15; }
+.ui { font-size: var(--ui); font-weight: 500; font-variation-settings: 'wdth' 112; letter-spacing: .005em; line-height: 1.2; }
+.label { font-size: var(--label); font-weight: 600; text-transform: uppercase; font-variation-settings: 'wdth' 125; letter-spacing: .08em; line-height: 1.3; }
+.data { font-variant-numeric: tabular-nums; }
+.live { color: var(--limb); }
+.muted { color: var(--titanium); }
+[data-ground="ivory"] .muted { color: var(--titanium-deep); }
+.measure { max-width: 62ch; }
+
+/* Links draw their underline left to right and leave to the right. */
+.link { position: relative; display: inline-block; }
+.link::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform 240ms var(--flight);
+}
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.reduced .link::after { transform: scaleX(1); opacity: .4; }
+
+/* Pills: the only rounded shapes on the site. */
+.cta { display: inline-flex; gap: 6px; align-items: center; }
+.cta > * {
+  display: inline-flex; align-items: center; justify-content: center; height: 44px;
+  border-radius: 999px; background: var(--ivory); color: var(--ink);
+  transition: transform 160ms var(--flight);
+}
+.cta > *:active { transform: scale(.97); }
+.cta .pill { padding: 0 22px; }
+.cta .round { width: 44px; }
+.cta svg { width: 16px; height: 16px; }
+.cta.ink > * { background: var(--ink); color: var(--ivory); }
+.cta.line > * { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+.standin { color: var(--titanium); }
+
+/* Header: colours follow the ground under it (set from script per section). */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 20px var(--margin); color: var(--ivory);
+  transition: color 240ms var(--flight);
+}
+.header nav { display: flex; gap: 28px; }
+.header .clock { justify-self: end; color: var(--titanium); }
+.header[data-ground="ivory"] { color: var(--ink); }
+.header[data-ground="ivory"] .clock { color: var(--titanium-deep); }
+.header[data-ground="ivory"] .live { color: var(--ink); }
+@media (max-width: 767px) {
+  .header { display: flex; justify-content: space-between; }
+  .header nav { display: none; }
+  .header > a { white-space: nowrap; }
+}
+
+/* The one WebGL surface: fixed behind everything, faded in only where a section needs it. */
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; pointer-events: none;
+      transition: opacity 500ms var(--flight); }
+#gl.on { opacity: 1; }
+main { position: relative; z-index: 1; }
+
+.sticky-cta { position: fixed; left: 50%; bottom: 24px; z-index: 60; translate: -50% 0; }
+.sticky-cta > * { box-shadow: 0 8px 24px rgb(7 8 11 / .18); transition: background-color 240ms var(--flight), color 240ms var(--flight), transform 160ms var(--flight); }
+/* Over ivory ground the pill inverts, or it would vanish into the page. */
+.sticky-cta[data-ground="ivory"] > * { background: var(--ink); color: var(--ivory); }
+.js .sticky-cta { opacity: 0; transform: translateY(24px); }
+.no-js .sticky-cta { display: none; }
+
+.toast { position: fixed; left: 50%; bottom: 84px; z-index: 70; translate: -50% 0;
+         background: var(--ink); color: var(--ivory); padding: 12px 18px; box-shadow: inset 0 0 0 1px rgb(244 239 232 / .16);
+         opacity: 0; transform: translateY(8px); pointer-events: none; }
+
+.veil { position: fixed; inset: 0; z-index: 90; background: var(--blackbird); opacity: 0; pointer-events: none; }
+/* Without script the header can't follow the ground, so it inverts against whatever is under it. */
+.no-js .header { mix-blend-mode: difference; }
+.no-js .header .live { color: inherit; }
+/* A clock that can't tick is noise. */
+.no-js [data-ist], .no-js .clock, .no-js .world-clock { visibility: hidden; }
