@@ -114,7 +114,7 @@ export function call(): World {
   };
   place(0);
   return {
-    group, turn: 0.62,
+    group, turn: -0.62,
     set(v) { state = v; },
     update(dt, time) {
       lift = follow(lift, state === 1 ? 1 : 0, state === 1 ? 7 : 16, dt);

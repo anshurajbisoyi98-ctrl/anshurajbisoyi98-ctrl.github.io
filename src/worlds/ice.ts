@@ -1,7 +1,7 @@
 // Aurora: a sheet of sea ice broken into floes, and the cheapest way across it worked out on the spot.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { bakePart, box, follow, paint, put, random, rod, scatter, type World } from './kit';
+import { bakePart, box, canvasMap, follow, paint, put, random, rod, scatter, type World } from './kit';
 
 type P = [number, number];
 const HALF = 4.2, GRID = 9;
@@ -48,9 +48,16 @@ function sheet(seed: number) {
 
 export function ice(): World {
   const group = new THREE.Group();
-  const sea = paint('#1f7fc0', { transparent: true, opacity: 0.9, roughness: 0.12 });
-  put(group, box(HALF * 2, 2.2, HALF * 2, 0.06), sea, 0, -1.12, 0);
-  put(group, box(HALF * 2 + 0.02, 0.5, HALF * 2 + 0.02, 0.05), paint('#0d4f86'), 0, -2.2, 0);
+  // The sea as a cut block: a bright surface, and sides that darken with depth so the floes read as floating on it
+  const deep = canvasMap(8, 128, (g) => {
+    const f = g.createLinearGradient(0, 0, 0, 128);
+    f.addColorStop(0, '#7fd3f2'); f.addColorStop(0.06, '#2f9bd8'); f.addColorStop(0.55, '#1868ad'); f.addColorStop(1, '#0d3f7a');
+    g.fillStyle = f; g.fillRect(0, 0, 8, 128);
+  });
+  const side = new THREE.MeshStandardMaterial({ map: deep, roughness: 0.3 });
+  const water = new THREE.Mesh(new THREE.BoxGeometry(HALF * 2, 1.4, HALF * 2), [side, side, paint('#2b93d1', { roughness: 0.16 }), side, side, side]);
+  water.position.y = -0.72; water.receiveShadow = true; group.add(water);
+  put(group, box(HALF * 2 + 0.08, 0.32, HALF * 2 + 0.08, 0.05), paint('#f3eadb'), 0, -1.56, 0);
 
   const snow = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true, flatShading: true });
   const floes = put(group, new THREE.BufferGeometry(), snow);

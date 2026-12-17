@@ -1,17 +1,10 @@
 import './style.css';
-import Lenis from 'lenis';
 import type { Name } from './stage';
 
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
 
-if (!calm) new Lenis({ autoRaf: true, anchors: true, lerp: 0.14 });
-// Keyboard focus follows an in-page link, as it would without smooth scrolling
-document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener('click', () => {
-  const to = document.getElementById(a.hash.slice(1));
-  if (to) { to.tabIndex = -1; to.focus({ preventScroll: true }); }
-}));
 
 // Each control sets the words straight away; the 3D follows if it is running
 let set: (name: Name, value: number) => void = () => {};
@@ -59,10 +52,14 @@ $('#copy').addEventListener('click', async () => {
 
 // The 3D loads after the words. If it can't run, the still pictures of the same worlds stay in place.
 const still = () => root.classList.remove('js');
-document.fonts.ready.then(() => import('./stage')).then(({ createStage }) => {
+const canDraw = (() => {
+  try { const gl = document.createElement('canvas').getContext('webgl2'); gl?.getExtension('WEBGL_lose_context')?.loseContext(); return Boolean(gl); } catch { return false; }
+})();
+if (!canDraw) still();
+else document.fonts.ready.then(() => import('./stage')).then(({ createStage }) => {
   const stage = createStage($<HTMLCanvasElement>('#stage'), calm);
   set = stage.set;
-  root.classList.add('gl');
+  root.classList.add('js', 'gl'); // 'js' again in case the six-second fallback in index.html already showed the stills
   showLevel();
   stage.onHold((name) => { if (name === 'doorstep' && !calm) setTimeout(() => { if (!touched) showRoas(1); }, 900); });
 }).catch(still);

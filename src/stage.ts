@@ -84,6 +84,7 @@ export function createStage(canvas: HTMLCanvasElement, calm: boolean) {
   function pose(a: Actor, index: number, dt: number) {
     // Rectangle for this world, in CSS pixels
     const rects = a.slots.map((s) => s.el.getBoundingClientRect());
+    if (!rects.length) { a.holder.visible = a.seen = false; return; }
     let pick = 0, best = Infinity;
     rects.forEach((r, i) => { const d = Math.abs(r.top + r.height / 2 - vh / 2); if (r.height && d < best) { best = d; pick = i; } });
     let { left: x, top: y, width: w, height: h } = rects[pick], slot = a.slots[pick];
@@ -151,7 +152,7 @@ export function createStage(canvas: HTMLCanvasElement, calm: boolean) {
   };
 }
 
-const floorOf = (name: Name) => ({ doorstep: -1.07, water: -6.41, ice: -2.46, call: -0.56 })[name];
+const floorOf = (name: Name) => ({ doorstep: -1.07, water: -6.41, ice: -1.72, call: -0.56 })[name];
 const backOut = (t: number) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 const bounce = (t: number) => (t < 0.55 ? (t / 0.55) ** 2 : 1 - 0.12 * Math.sin(((t - 0.55) / 0.45) * Math.PI) * (1 - (t - 0.55) / 0.9));
 
