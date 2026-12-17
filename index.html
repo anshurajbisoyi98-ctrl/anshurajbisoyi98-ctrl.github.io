@@ -1,400 +1,177 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anshu Raj Bisoyi: AI, full-stack and real-time 3D</title>
-<meta name="description" content="Anshu Raj Bisoyi builds AI systems, full-stack products and real-time 3D for the web. Looking for internships and collaborations in 2026.">
-<meta name="theme-color" content="#07080B">
-<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/stills/hero-wide.webp" media="(min-width: 768px)">
-<link rel="preload" as="image" href="/stills/hero-tall.webp" media="(max-width: 767px)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080B'/%3E%3Cpath d='M16 5 L19 19 L27 23 L19 23 L16 27 L13 23 L5 23 L13 19 Z' fill='%23F4EFE8'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anshu Raj Bisoyi: AI tools, web apps and 3D for the browser</title>
+<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. See Doorstep ROAS, Jal-Sathi, Aurora and Hang Up as small working worlds, and merged open-source work.">
+<link rel="canonical" href="https://doorsteproas.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doorsteproas.dev/">
+<meta property="og:title" content="Anshu Raj Bisoyi">
+<meta property="og:description" content="AI tools, full-stack web apps and 3D for the browser, shown as small working worlds.">
+<meta property="og:image" content="https://doorsteproas.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Anshu Raj Bisoyi on marigold yellow, above four miniature worlds: a house with parcels, a cut through the ground, sea ice and a ringing telephone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffbe2e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Shrikhand&display=swap">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var c=document.documentElement.classList;c.contains('gl')||c.remove('js')},6000)</script>
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
-<a class="skip ui" href="#content">Skip to content</a>
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="stage" aria-hidden="true"></canvas>
 
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="runway-light"></div>
-  <div class="preloader-text">
-    <p class="display-l pl-name pl-line">Anshu Raj Bisoyi</p>
-    <p class="ui muted pl-line">AI, full-stack and real-time 3D</p>
-  </div>
-</div>
-
-<header class="header ui" id="header" data-ground="dark">
-  <a href="#top" class="link">Anshu Raj Bisoyi</a>
-  <nav aria-label="Sections">
-    <a class="link" href="#missions">Missions</a>
-    <a class="link" href="#airframe">Airframe</a>
-    <a class="link" href="#world">World</a>
-  </nav>
-  <span class="clock data">Ghaziabad <b class="live" data-ist="hm">--:--</b> IST</span>
+<header class="top">
+  <a href="https://app.doorsteproas.dev">Doorstep ROAS app</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav>
 </header>
 
-<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<section class="hero" id="top" aria-labelledby="name">
+  <h1 id="name">Anshu <span>Raj Bisoyi</span></h1>
+  <nav class="line-up" aria-label="Featured projects">
+    <a href="#work"><span class="slot" data-world="doorstep" data-role="hero"><img src="/worlds/doorstep.webp" alt="" width="900" height="900"></span><b>Doorstep ROAS</b></a>
+    <a href="#jal-sathi"><span class="slot" data-world="water" data-role="hero"><img src="/worlds/water.webp" alt="" width="900" height="900"></span><b>Jal-Sathi</b></a>
+    <a href="#aurora"><span class="slot" data-world="ice" data-role="hero"><img src="/worlds/ice.webp" alt="" width="900" height="900"></span><b>Aurora</b></a>
+    <a href="#hang-up"><span class="slot" data-world="call" data-role="hero"><img src="/worlds/call.webp" alt="" width="900" height="900"></span><b>Hang Up</b></a>
+  </nav>
+  <div class="intro">
+    <p>I build AI tools, full-stack web apps and 3D for the browser.</p>
+    <p class="acts"><a class="button" href="https://app.doorsteproas.dev">Open Doorstep ROAS</a> <a class="text" href="#open-source">See merged open-source work</a></p>
+  </div>
+</section>
 
-<main id="top">
-
-  <!-- 1 Hero: inside the cockpit at dawn -->
-  <section class="hero" id="hero" data-ground="dark" data-gl="hero" aria-labelledby="hero-name">
-    <div class="hero-stage">
-      <picture class="hero-poster">
-        <source media="(max-width: 767px)" srcset="/stills/hero-tall.webp">
-        <img src="/stills/hero-wide.webp" alt="" width="1920" height="1200" fetchpriority="high">
-      </picture>
-      <svg class="canopy" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="d">
-          <path class="frame" fill-rule="evenodd" d="M-2000 -2000H3440V2900H-2000Z
-            M452 660 L548 196 Q556 170 584 166 L706 146 Q712 146 712 152 V660 Z
-            M988 660 L892 196 Q884 170 856 166 L734 146 Q728 146 728 152 V660 Z
-            M182 690 L332 250 Q338 236 352 236 L440 232 L384 688 Z
-            M1258 690 L1108 250 Q1102 236 1088 236 L1000 232 L1056 688 Z"/>
-          <path class="side" d="M182 690 L332 250 Q338 236 352 236 L440 232 L384 688 Z M1258 690 L1108 250 Q1102 236 1088 236 L1000 232 L1056 688 Z"/>
-          <path class="coaming" d="M-2000 2900 V700 Q720 676 3440 700 V2900 Z"/>
-          <path class="sill" d="M120 701 Q720 677 1320 701"/>
-          <path class="glare" d="M560 200 L640 186 L520 560 L470 600 Z"/>
-          <path class="bevel" d="M452 660 L548 196 Q556 170 584 166 L706 146 Q712 146 712 152 V660 Z M988 660 L892 196 Q884 170 856 166 L734 146 Q728 146 728 152 V660 Z"/>
-          <path class="edge" d="M452 660 L548 196 Q556 170 584 166 L706 146 Q712 146 712 152 V660 Z M988 660 L892 196 Q884 170 856 166 L734 146 Q728 146 728 152 V660 Z M182 690 L332 250 Q338 236 352 236 L440 232 L384 688 Z M1258 690 L1108 250 Q1102 236 1088 236 L1000 232 L1056 688 Z"/>
-        </g>
-        <g class="m">
-          <path class="frame" fill-rule="evenodd" d="M-2000 -2000H3440V2900H-2000Z
-            M540 640 L626 250 Q632 230 652 228 L713 216 V640 Z
-            M900 640 L814 250 Q808 230 788 228 L727 216 V640 Z"/>
-          <path class="glare" d="M630 250 L670 240 L590 560 L560 590 Z"/>
-          <path class="edge" d="M540 640 L626 250 Q632 230 652 228 L713 216 V640 Z M900 640 L814 250 Q808 230 788 228 L727 216 V640 Z"/>
-        </g>
-      </svg>
-      <h1 id="hero-name" class="hero-name">
-        <span class="display-hero half a">Anshu <br>Raj</span>
-        <span class="display-hero half b">Bisoyi</span>
-      </h1>
-      <p class="hero-tag">I build AI systems, full-stack products and real-time 3D for the web.</p>
-      <a class="hero-more ui link" href="#missions">See the missions</a>
-      <div class="afterburner" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <!-- 2 Statement: the climb -->
-  <section class="statement" id="content" data-ground="dark" data-gl="climb" aria-label="What I build">
-    <p class="display-m statement-text">I build software the way the Blackbird was built: for conditions most things never see. AI that <em class="k">answers from real data</em>. Full-stack products that <em class="k">stay up</em> when people use them. 3D on the web that <em class="k">holds 60 frames a second</em>. I’m studying computer science, AI and ML, and I’m looking for internships and collaborations in 2026.</p>
-  </section>
-
-  <!-- 3 Values: each proven live -->
-  <section class="values" id="values" data-ground="dark" data-gl="values" aria-label="How I work">
-    <div class="values-stage">
-      <article class="value" data-i="0">
-        <div class="value-copy">
-          <h2 class="display-l">AI that answers from real data</h2>
-          <p class="measure">Jal-Sathi and ResolveOps AI retrieve from documents before they answer, so the answer comes from sources, not from the model’s memory.</p>
+<section class="world w-doorstep" id="work" aria-labelledby="h-doorstep">
+  <div class="inner">
+    <div class="slot" data-world="doorstep" data-role="chapter"><img src="/worlds/doorstep.webp" alt="A miniature Indian house front with marigolds over the door, parcels stacked on both sides and a delivery tempo waiting." width="900" height="900"></div>
+    <div class="say">
+      <h2 id="h-doorstep">Doorstep ROAS</h2>
+      <p class="lead">Meta counts a cash-on-delivery order as a sale, even when the parcel comes back.</p>
+      <p>This takes the returns off, then writes a weekly memo for Indian brands: how much ad budget to move now, and what should wait. The AI only reads the client’s note. Plain code does the maths.</p>
+      <div class="control">
+        <div class="switch" role="group" aria-label="Which orders count">
+          <button type="button" data-roas="0" aria-pressed="true">What Meta counts</button>
+          <button type="button" data-roas="1" aria-pressed="false">What stays sold</button>
         </div>
-        <figure class="value-visual rag" aria-label="How a retrieval answer is built">
-          <ol class="rag-steps ui">
-            <li><span class="label muted">Question</span> <span>Which wells near me are over-extracted?</span></li>
-            <li><span class="label muted">Retrieve</span> <span>Search the indexed documents</span></li>
-            <li><span class="label muted">Rank</span> <span>Keep the passages that match</span></li>
-            <li><span class="label muted">Answer</span> <span>Written from those passages, with each source named</span></li>
-          </ol>
-          <figcaption class="label standin">Illustration of the method, not a live answer</figcaption>
-        </figure>
-      </article>
-
-      <article class="value" data-i="1">
-        <div class="value-copy">
-          <h2 class="display-l">Systems that hold under load</h2>
-          <p class="measure">CarePoint Clinic runs as three parts I wired together: React on Vercel, Node and Express on Render, and MongoDB.</p>
-        </div>
-        <figure class="value-visual topo" aria-label="CarePoint Clinic deployment: React on Vercel calls Node and Express on Render, which reads and writes MongoDB">
-          <svg viewBox="0 0 520 300" class="topo-svg">
-            <path id="p1" class="wire" d="M120 150 H230"/>
-            <path id="p2" class="wire" d="M330 150 H420"/>
-            <g class="node"><rect x="20" y="110" width="100" height="80"/><text x="70" y="146">React</text><text x="70" y="166" class="sub">Vercel</text></g>
-            <g class="node"><rect x="230" y="110" width="100" height="80"/><text x="280" y="146">Node, Express</text><text x="280" y="166" class="sub">Render</text></g>
-            <g class="node"><rect x="420" y="110" width="80" height="80"/><text x="460" y="146">MongoDB</text><text x="460" y="166" class="sub">Database</text></g>
-            <circle class="pulse" r="3.5" style="offset-path: path('M120 150 H230')"/>
-            <circle class="pulse d2" r="3.5" style="offset-path: path('M120 150 H230')"/>
-            <circle class="pulse" r="3.5" style="offset-path: path('M330 150 H420')"/>
-            <circle class="pulse d2" r="3.5" style="offset-path: path('M330 150 H420')"/>
-          </svg>
-          <figcaption class="label standin">Synthetic requests, drawn for illustration</figcaption>
-        </figure>
-      </article>
-
-      <article class="value" data-i="2">
-        <div class="value-copy">
-          <h2 class="display-l">3D that runs at 60 fps</h2>
-          <p class="measure">This page is the test. The number below is your browser’s frame rate, measured now.</p>
-        </div>
-        <figure class="value-visual fps" aria-label="Live frame rate of this page">
-          <p class="fps-read"><span class="display-l data live" data-fps>--</span> <span class="ui muted"> frames per second</span></p>
-          <canvas class="fps-strip" width="480" height="80" aria-hidden="true"></canvas>
-          <figcaption class="label muted">Measured on your device. It shows the truth, even under 60.</figcaption>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 4 Missions -->
-  <section class="missions" id="missions" data-ground="dark" aria-labelledby="missions-title">
-    <h2 id="missions-title" class="display-l pair">
-      <span>Missions</span> <span>flown in 2026</span>
-    </h2>
-    <div class="missions-pin">
-      <div class="missions-track">
-        <article class="pass" aria-labelledby="m-doorstep">
-          <div class="pass-media">
-            <img src="/media/doorstep.jpg" alt="" width="1920" height="1080" loading="lazy">
-          </div>
-          <p class="pass-count ui data muted">1 / 5</p>
-          <div class="pass-body">
-            <h3 id="m-doorstep" class="display-xl pass-title">Doorstep ROAS</h3>
-            <div class="strip">
-              <p class="line">Shows what Meta ads really earned after cash-on-delivery returns, and how much budget to move now.</p>
-              <dl class="meta ui"><dt class="muted">Stack</dt><dd>Python, Flask, PostgreSQL, LLM APIs, Three.js</dd><dt class="muted">Outcome</dt><dd>Live, with a <a class="link" href="https://doorstep-roas.netlify.app">website</a> and the code on <a class="link" href="https://github.com/anshurajbisoyi98-ctrl/newproject">GitHub</a></dd></dl>
-              <a class="go ui link" href="https://app.doorsteproas.dev">Open Doorstep ROAS ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pass" aria-labelledby="m-aurora">
-          <div class="pass-media">
-            <video muted playsinline loop preload="none" poster="media/aurora.jpg">
-              <source src="media/aurora.mp4" type="video/mp4">
-            </video>
-          </div>
-          <p class="pass-count ui data muted">2 / 5</p>
-          <div class="pass-body">
-            <h3 id="m-aurora" class="display-xl pass-title">Aurora</h3>
-            <div class="strip">
-              <p class="line">Antarctic sea-ice forecasting and polar vessel routing.</p>
-              <dl class="meta ui"><dt class="muted">Stack</dt><dd>React, geospatial visualisation, routing algorithms</dd><dt class="muted">Outcome</dt><dd>Deployed</dd></dl>
-              <!-- TODO(anshu): Aurora live URL; remove `hidden` once href is set -->
-              <a class="go ui link" href="#" data-todo="aurora-url" hidden>Open Aurora ↗</a>
-              <p class="label standin pass-standin">Footage AI-generated with Google Flow</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="pass" aria-labelledby="m-margmitra">
-          <div class="pass-media">
-            <video muted playsinline loop preload="none" poster="media/margmitra.jpg">
-              <source src="media/margmitra.mp4" type="video/mp4">
-            </video>
-          </div>
-          <p class="pass-count ui data muted">3 / 5</p>
-          <div class="pass-body">
-            <h3 id="m-margmitra" class="display-xl pass-title">MargMitra</h3>
-            <div class="strip">
-              <p class="line">AI safety-navigation prototype.</p>
-              <dl class="meta ui"><dt class="muted">Stack</dt><dd>AI/ML, AWS, Node.js</dd><dt class="muted">Outcome</dt><dd>Semifinalist, AWS AI for Bharat. 1st place, Scrap to Scale Ideathon</dd></dl>
-              <span class="go"></span>
-              <p class="label standin pass-standin">Footage AI-generated with Google Flow</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="pass" aria-labelledby="m-carepoint">
-          <div class="pass-media">
-            <video muted playsinline loop preload="none" poster="media/carepoint.jpg">
-              <source src="media/carepoint.mp4" type="video/mp4">
-            </video>
-          </div>
-          <p class="pass-count ui data muted">4 / 5</p>
-          <div class="pass-body">
-            <h3 id="m-carepoint" class="display-xl pass-title">CarePoint</h3>
-            <div class="strip">
-              <p class="line">CarePoint Clinic: appointment and patient-visit management.</p>
-              <dl class="meta ui"><dt class="muted">Stack</dt><dd>React on Vercel, Node and Express on Render, MongoDB</dd><dt class="muted">Outcome</dt><dd>Live on Vercel and Render</dd></dl>
-              <!-- TODO(anshu): CarePoint live URL; remove `hidden` once href is set -->
-              <a class="go ui link" href="#" data-todo="carepoint-url" hidden>Open CarePoint ↗</a>
-              <p class="label standin pass-standin">Footage AI-generated with Google Flow</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="pass" aria-labelledby="m-jalsathi">
-          <div class="pass-media">
-            <video muted playsinline loop preload="none" poster="media/jalsathi.jpg">
-              <source src="media/jalsathi.mp4" type="video/mp4">
-            </video>
-          </div>
-          <p class="pass-count ui data muted">5 / 5</p>
-          <div class="pass-body">
-            <h3 id="m-jalsathi" class="display-xl pass-title">Jal-Sathi</h3>
-            <div class="strip">
-              <p class="line">Groundwater intelligence with 3D aquifer views.</p>
-              <dl class="meta ui"><dt class="muted">Stack</dt><dd>RAG, Three.js</dd><dt class="muted">Outcome</dt><dd>Built for Smart India Hackathon 2026 with Team QubitX</dd></dl>
-              <span class="go"></span>
-              <p class="label standin pass-standin">Footage AI-generated with Google Flow</p>
-            </div>
-          </div>
-        </article>
+        <p class="reading" aria-live="polite"><strong id="roas-figure">3.10x</strong> <span><span id="roas-note">with every order counted as a sale</span>.<br>Return on ad spend, one ad set, sample data.</span></p>
       </div>
+      <p class="acts"><a class="button" href="https://app.doorsteproas.dev">Open the app</a> <a class="text" href="https://doorstep-roas.netlify.app">Website</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/newproject">Code</a></p>
+      <p class="made">Python, Flask, PostgreSQL, LLM APIs, Three.js</p>
     </div>
+  </div>
+</section>
 
-    <div class="also" aria-labelledby="also-title">
-      <h3 id="also-title" class="title">Also built</h3>
-      <div class="accordion" data-accordion>
-        <div class="acc-item">
-          <h4><button class="acc-head" aria-expanded="false" aria-controls="a1"><span class="title">HeatMitra</span> <span class="ui muted">Urban heat risk</span><i class="plus" aria-hidden="true"></i></button></h4>
-          <div class="acc-body" id="a1" hidden><p class="measure">A tool for reading urban heat risk.</p></div>
-        </div>
-        <div class="acc-item">
-          <h4><button class="acc-head" aria-expanded="false" aria-controls="a2"><span class="title">BLE attendance tracker</span> <span class="ui muted">Bluetooth LE, Firebase</span><i class="plus" aria-hidden="true"></i></button></h4>
-          <div class="acc-body" id="a2" hidden><p class="measure">Attendance by Bluetooth Low Energy presence, with sign-in through Firebase Auth.</p></div>
-        </div>
-        <div class="acc-item">
-          <h4><button class="acc-head" aria-expanded="false" aria-controls="a3"><span class="title">ResolveOps AI</span> <span class="ui muted">Fintech incident triage</span><i class="plus" aria-hidden="true"></i></button></h4>
-          <div class="acc-body" id="a3" hidden><p class="measure">Fintech incident triage with hybrid RAG, Redis and MongoDB.</p></div>
-        </div>
-        <div class="acc-item">
-          <h4><button class="acc-head" aria-expanded="false" aria-controls="a4"><span class="title">Open source</span> <span class="ui muted">Meshery, Jaeger UI, Wagtail, Mycelium</span><i class="plus" aria-hidden="true"></i></button></h4>
-          <div class="acc-body" id="a4" hidden><p class="measure">Pull requests to Meshery, Jaeger UI, Wagtail and Mycelium. <a class="link" href="https://github.com/anshurajbisoyi98-ctrl">See them on GitHub ↗</a></p></div>
-        </div>
+<section class="world flip w-water" id="jal-sathi" aria-labelledby="h-water">
+  <div class="inner">
+    <div class="slot" data-world="water" data-role="chapter"><img src="/worlds/water.webp" alt="A block of farmland cut open to show layers of soil, a well, a hand pump and the water table below." width="900" height="900"></div>
+    <div class="say">
+      <h2 id="h-water">Jal-Sathi</h2>
+      <p class="lead">Groundwater is easy to overuse when nobody can see it.</p>
+      <p>Jal-Sathi shows the aquifer in 3D and answers questions about it. It searches indexed documents before it answers, so the reply comes from a source.</p>
+      <div class="control">
+        <label for="level">Water table</label>
+        <input id="level" type="range" min="0" max="100" value="72">
+        <p class="reading" id="level-note" aria-live="polite">The hand pump and the well both have water.</p>
       </div>
+      <p class="made">RAG, Three.js. Built with Team QubitX for Smart India Hackathon 2026.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 5 Airframe -->
-  <section class="airframe" id="airframe" data-ground="ivory" aria-labelledby="airframe-title">
-    <h2 id="airframe-title" class="display-l pair"><span>Lockheed</span> <span>SR-71 Blackbird</span></h2>
-    <div class="airframe-grid">
-      <figure class="jet" data-jet>
-        <div class="jet-frame">
-          <p class="label standin">SR-71 model loads here once media/sr71.glb is added</p>
-        </div>
-      </figure>
-      <p class="airframe-prose measure">The fastest crewed air-breathing jet ever flown. Its titanium skin was built to heat up and expand at Mach 3, so every gap was designed for the speed, not the hangar. I fly it as my emblem.</p>
-      <div class="specs">
-        <table class="spec">
-          <caption class="label">The jet</caption>
-          <tbody class="data">
-            <tr><th class="label" scope="row">Top speed</th><td>Mach 3.2</td></tr>
-            <tr><th class="label" scope="row">Ceiling</th><td>85,000 ft</td></tr>
-            <tr><th class="label" scope="row">Length</th><td>32.7 m</td></tr>
-            <tr><th class="label" scope="row">Wingspan</th><td>16.9 m</td></tr>
-            <tr><th class="label" scope="row">Engines</th><td>2 × Pratt &amp; Whitney J58</td></tr>
-            <tr><th class="label" scope="row">Crew</th><td>2</td></tr>
-            <tr><th class="label" scope="row">First flight</th><td>1964</td></tr>
-          </tbody>
-        </table>
-        <table class="spec">
-          <caption class="label">The builder</caption>
-          <tbody>
-            <tr><th class="label" scope="row">Name</th><td>Anshu Raj Bisoyi</td></tr>
-            <tr><th class="label" scope="row">Study</th><td>B.Tech CSE (AI and ML), Mirai School of Technology</td></tr>
-            <tr><th class="label" scope="row">Focus</th><td>AI systems, full-stack, real-time 3D</td></tr>
-            <tr><th class="label" scope="row">Languages</th><td>C++, JavaScript, SQL, GLSL</td></tr>
-            <tr><th class="label" scope="row">Stack</th><td>React, Node, Express, MongoDB, Three.js</td></tr>
-            <tr><th class="label" scope="row">Cloud</th><td>AWS, Docker, Redis, Firebase</td></tr>
-            <tr><th class="label" scope="row">Based</th><td>Ghaziabad, India (IST)</td></tr>
-            <tr><th class="label" scope="row">Available</th><td>Internships and collaborations, 2026</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="capabilities">
-        <h3 class="title">Capabilities</h3>
-        <div class="accordion" data-accordion>
-          <div class="acc-item">
-            <h4><button class="acc-head" aria-expanded="false" aria-controls="c1"><span class="title">AI</span><i class="plus" aria-hidden="true"></i></button></h4>
-            <div class="acc-body" id="c1" hidden><ul class="cap-list"><li>RAG and LLM agents</li><li>Geospatial AI</li><li>Real-time telemetry and IoT</li></ul></div>
-          </div>
-          <div class="acc-item">
-            <h4><button class="acc-head" aria-expanded="false" aria-controls="c2"><span class="title">3D and web</span><i class="plus" aria-hidden="true"></i></button></h4>
-            <div class="acc-body" id="c2" hidden><ul class="cap-list"><li>Three.js, GLSL and PBR</li><li>Full-stack: React, Node, Express, MongoDB, SQL</li><li>Product and UI design</li><li>Creative coding and Web Audio</li></ul></div>
-          </div>
-          <div class="acc-item">
-            <h4><button class="acc-head" aria-expanded="false" aria-controls="c3"><span class="title">Core CS</span><i class="plus" aria-hidden="true"></i></button></h4>
-            <div class="acc-body" id="c3" hidden><ul class="cap-list"><li>C++ and algorithms, 60+ LeetCode</li><li>Cloud: AWS, Docker, Redis, Firebase</li><li>Debugging and security QA</li><li>Open source</li></ul></div>
-          </div>
-        </div>
-      </div>
+<section class="world w-ice" id="aurora" aria-labelledby="h-ice">
+  <div class="inner">
+    <div class="slot" data-world="ice" data-role="chapter"><img src="/worlds/ice.webp" alt="A block of sea covered in broken ice, with a red icebreaker following a marked route through it." width="900" height="900"></div>
+    <div class="say">
+      <h2 id="h-ice">Aurora</h2>
+      <p class="lead">Forecasts Antarctic sea ice and plans a ship’s route through it.</p>
+      <p>The model here works too. Each press breaks the ice in a new pattern, and your browser finds the cheapest way across, where thick ice costs more than a detour.</p>
+      <div class="control"><button class="button" type="button" id="break-ice">Break the ice again</button></div>
+      <p class="made">React, geospatial visualisation, routing algorithms</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 6 World -->
-  <section class="world" id="world" data-ground="dark" data-gl="world" aria-labelledby="world-title">
-    <div class="world-stage">
-      <img class="world-still" src="/stills/world.webp" alt="The Earth from orbit, centred on India" width="1600" height="1600" loading="lazy">
-      <h2 id="world-title" class="display-l pair world-title"><span>Where</span> <span>the work lives</span></h2>
-      <ul class="pins" aria-label="Places in the work">
-        <li class="pin" data-lat="28.67" data-lon="77.45"><span class="ui">Ghaziabad</span> <span class="label muted">Where I work from</span></li>
-        <li class="pin" data-lat="-66" data-lon="40"><span class="ui">Antarctic sea ice</span> <span class="label muted">Aurora</span></li>
-        <li class="pin" data-lat="26.5" data-lon="82" data-dy="40"><span class="ui">Indo-Gangetic groundwater belt</span> <span class="label muted">Jal-Sathi</span></li>
-      </ul>
-      <div class="world-side">
-        <p class="world-clock"><span class="ui muted">Ghaziabad</span> <span class="display-m data live" data-ist="hms">--:--:--</span> <span class="ui muted">IST</span></p>
-        <dl class="counts">
-          <div><dt class="ui muted">Missions</dt><dd class="display-m data">5</dd></div>
-          <div><dt class="ui muted">Open-source projects</dt><dd class="display-m data">4</dd></div>
-          <div><dt class="ui muted">LeetCode problems</dt><dd class="display-m data">60+</dd></div>
-        </dl>
-        <p class="oss ui"><span class="muted">Open source:</span> Meshery · Jaeger UI · Wagtail · Mycelium</p>
+<section class="world flip w-call" id="hang-up" aria-labelledby="h-call">
+  <div class="inner">
+    <div class="slot" data-world="call" data-role="chapter"><img src="/worlds/call.webp" alt="A small teal room at night with a large red telephone ringing on a table." width="900" height="900"></div>
+    <div class="say">
+      <h2 id="h-call">Hang Up</h2>
+      <p class="lead">Practise the scam call before the real one comes.</p>
+      <p>You answer, feel the pressure, and hang up when you’re ready. Then you get the call back as a transcript with every trick marked. In English and Hindi.</p>
+      <div class="control">
+        <p class="reading" id="phone-note" aria-live="polite">It’s ringing. The number says it’s your bank.</p>
+        <button class="button" type="button" id="phone">Pick up</button>
       </div>
-      <p class="coords label muted" aria-hidden="true">28.67°N 77.45°E · 66°S 40°E · 26.5°N 82°E</p>
+      <p class="acts"><a class="text" href="https://hang-up.amplify.app">Take a practice call</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/hang-up">Code</a></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 7 Principle -->
-  <section class="principle" id="about" data-ground="ivory" aria-labelledby="principle-quote">
-    <blockquote class="quote">
-      <p id="principle-quote" class="display-l pair"><span>Precision is</span> <span>not decoration.</span></p>
-      <p class="quote-rest measure">It is what holds a titanium airframe together at Mach 3.2, and keeps intelligent software resilient under real-world load.</p>
-    </blockquote>
-    <div class="about-grid">
-      <p class="bio measure">I’m Anshu, a B.Tech CSE (AI and ML) student at Mirai School of Technology in Ghaziabad. I build AI systems, full-stack products and real-time 3D, and I contribute to open source. I also lead the Malhar Cultural Club as its President, running events for 100+ people.</p>
-      <div class="record">
-        <h3 class="label muted">Record</h3>
-        <ul class="ui">
-          <li><span>AWS AI for Bharat</span> <span class="muted">Semifinalist, MargMitra</span></li>
-          <li><span>Scrap to Scale Ideathon</span> <span class="muted">1st place, MargMitra</span></li>
-          <li><span>Smart India Hackathon 2026</span> <span class="muted">Team QubitX, Jal-Sathi</span></li>
-          <li><span>Open source</span> <span class="muted">Meshery, Jaeger UI, Wagtail, Mycelium</span></li>
-          <li><span>Malhar Cultural Club</span> <span class="muted">President</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<section class="plain" id="open-source" aria-labelledby="h-oss">
+  <div class="head">
+    <h2 id="h-oss">59 pull requests merged into 30 open-source projects</h2>
+    <p>Counted on 17 December 2026, leaving out my own repositories. <a class="text" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanshurajbisoyi98-ctrl+-user%3Aanshurajbisoyi98-ctrl&amp;type=pullrequests">Check the full list on GitHub</a></p>
+  </div>
+  <div class="merged">
+    <h3>Maths and science</h3>
+    <ul>
+      <li><a href="https://github.com/sympy/sympy/pull/31440"><b>SymPy</b><span>Moments of the Zeta distribution that diverge now return infinity.</span><i>#31440</i></a></li>
+      <li><a href="https://github.com/qutip/qutip/pull/3155"><b>QuTiP</b><span>A bad <code>output_type</code> in <code>Qobj.eigenstates</code> raises a clear error.</span><i>#3155</i></a></li>
+      <li><a href="https://github.com/stdlib-js/stdlib/pull/16894"><b>stdlib</b><span>The chi distribution’s CDF factory returns <code>NaN</code> for an invalid <code>k</code>.</span><i>#16894</i></a></li>
+      <li><a href="https://github.com/pydata/xarray/pull/11663"><b>xarray</b><span>Zarr fill-value masking options work when reading a DataTree.</span><i>#11663</i></a></li>
+    </ul>
+    <h3>Data and infrastructure</h3>
+    <ul>
+      <li><a href="https://github.com/apache/iceberg-go/pull/2729"><b>Apache Iceberg Go</b><span>Partitions are inferred from footer bounds instead of being written as null.</span><i>#2729</i></a></li>
+      <li><a href="https://github.com/jaegertracing/jaeger/pull/9795"><b>Jaeger</b><span>Sampling keeps its last strategies, and keeps retrying, when the server returns a 503.</span><i>#9795</i></a></li>
+      <li><a href="https://github.com/open-telemetry/opentelemetry-js/pull/7163"><b>OpenTelemetry JS</b><span>Logger config says <code>enabled</code> in place of <code>disabled</code>.</span><i>#7163</i></a></li>
+      <li><a href="https://github.com/apache/magpie/pull/2572"><b>Apache Magpie</b><span>Skill evals run on Windows clones where symlinks become text files.</span><i>#2572</i></a></li>
+      <li><a href="https://github.com/holoviz/lumen/pull/2454"><b>Lumen</b><span>Clicking a chart with a slider reads the step that’s on screen.</span><i>#2454</i></a></li>
+      <li><a href="https://github.com/OWASP/OWASP-Hunting/pull/148"><b>OWASP Hunting</b><span>One brief GitHub API error no longer fails the duplicate check.</span><i>#148</i></a></li>
+    </ul>
+    <h3>Apps people use</h3>
+    <ul>
+      <li><a href="https://github.com/sugarlabs/musicblocks/pull/10889"><b>Music Blocks</b><span>Search handles boxes named with a number.</span><i>#10889</i></a></li>
+      <li><a href="https://github.com/fossasia/eventyay/pull/7949"><b>eventyay</b><span>Organisers can limit how many proposals each speaker sends.</span><i>#7949</i></a></li>
+      <li><a href="https://github.com/ruxailab/RUXAILAB/pull/2771"><b>RUXAILAB</b><span>Long step titles stay on screen long enough to read.</span><i>#2771</i></a></li>
+      <li><a href="https://github.com/c2siorg/imagelab/pull/636"><b>ImageLab</b><span>Opening a share link keeps your saved workspace. One of nine merged there.</span><i>#636</i></a></li>
+      <li><a href="https://github.com/AOSSIE-Org/Rein/pull/544"><b>Rein</b><span>The trackpad applies your saved sensitivity and scroll direction on connect.</span><i>#544</i></a></li>
+    </ul>
+  </div>
+</section>
 
-  <!-- 8 Contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-sky" data-ground="dark">
-      <video class="contact-video" muted playsinline loop preload="none" poster="media/landing.jpg" aria-hidden="true">
-        <source src="media/landing.mp4" type="video/mp4">
-      </video>
-      <h2 id="contact-title" class="display-l contact-line"><span>Have a system</span> <span>worth building?</span> <span>Let’s talk.</span></h2>
-    </div>
-    <div class="contact-ground" data-ground="ivory">
-      <a class="email" href="mailto:anshurajbisoyi98@gmail.com" data-email>anshurajbisoyi98@gmail.com</a>
-      <div class="acts ui">
-        <span class="cta ink"><button class="pill" type="button" data-copy>Copy email</button></span>
-        <span class="cta line"><a class="pill" href="mailto:anshurajbisoyi98@gmail.com">Email me</a></span>
-      </div>
-      <nav class="elsewhere ui" aria-label="Elsewhere">
-        <a class="link" href="https://github.com/anshurajbisoyi98-ctrl" rel="me">GitHub ↗</a>
-        <!-- TODO(anshu): LinkedIn URL; remove `hidden` once href is set -->
-        <a class="link" href="#contact" data-todo="linkedin-url" hidden>LinkedIn ↗</a>
-      </nav>
-      <footer class="credits label">
-        <span>SR-71 model by KOG_THORNS, CC BY 4.0</span>
-        <span>Earth imagery: NASA, via three.js</span>
-        <span>Mission and flight footage is AI-generated with Google Flow</span>
-        <span>Type: Archivo, SIL OFL</span>
-        <span>© 2026 Anshu Raj Bisoyi</span>
-      </footer>
-    </div>
-  </section>
+<section class="plain more" aria-labelledby="h-more">
+  <h2 id="h-more">More projects</h2>
+  <ul class="others">
+    <li><h3>MargMitra</h3><p>A prototype that uses AI to help people choose a safer way to travel. Semifinalist at AWS AI for Bharat and first place at the Scrap to Scale Ideathon.</p><p class="made">AI/ML, AWS, Node.js</p></li>
+    <li><h3>HeatMitra</h3><p>Warns outdoor workers of heat stress hours ahead, checks in during the shift, and calls for help if someone stops answering.</p><p class="made">Node.js <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/heatmitra">Code</a></p></li>
+    <li><h3>CarePoint</h3><p>Clinic appointments with fixed slots that can’t be booked twice, visit notes, and a desk view for the receptionist.</p><p class="made">React, Express, MongoDB <a class="text" href="https://21octsubmisiion.vercel.app">Open CarePoint</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/21octsubmisiion">Code</a></p></li>
+    <li><h3>ResolveOps AI</h3><p>Sorts fintech incidents by searching past records two ways before suggesting a cause.</p><p class="made">Hybrid RAG, Redis, MongoDB</p></li>
+    <li><h3>Attendance tracker</h3><p>Marks who is in the room from the Bluetooth signal of their phone.</p><p class="made">Bluetooth Low Energy, Firebase</p></li>
+  </ul>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Open to internships and collaborations</h2>
+  <div class="reach">
+    <p class="mail"><a id="email" href="mailto:anshurajbisoyi98@gmail.com">anshurajbisoyi98@gmail.com</a></p>
+    <p class="acts"><button class="button" type="button" id="copy">Copy email</button> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl" rel="me">GitHub</a> <a class="text" href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371" rel="me">LinkedIn</a> <span id="copied" role="status"></span></p>
+  </div>
+  <p class="about">I work from Ghaziabad, India, mostly in Python, JavaScript, C++ and SQL. I also run the Malhar Cultural Club as its president, with events for more than 100 people. Education: B.Tech in computer science (AI and ML), Mirai School of Technology.</p>
+  <nav class="line-up" aria-label="Back to a project">
+    <a href="#work"><span class="slot" data-world="doorstep" data-role="close"><img src="/worlds/doorstep.webp" alt="" width="900" height="900" loading="lazy"></span><b>Doorstep ROAS</b></a>
+    <a href="#jal-sathi"><span class="slot" data-world="water" data-role="close"><img src="/worlds/water.webp" alt="" width="900" height="900" loading="lazy"></span><b>Jal-Sathi</b></a>
+    <a href="#aurora"><span class="slot" data-world="ice" data-role="close"><img src="/worlds/ice.webp" alt="" width="900" height="900" loading="lazy"></span><b>Aurora</b></a>
+    <a href="#hang-up"><span class="slot" data-world="call" data-role="close"><img src="/worlds/call.webp" alt="" width="900" height="900" loading="lazy"></span><b>Hang Up</b></a>
+  </nav>
+  <footer><span>© 2026 Anshu Raj Bisoyi</span> <span>Every world here is modelled in code with Three.js. Type: Shrikhand and Anek Latin, SIL Open Font License.</span></footer>
+</section>
 </main>
-
-<div class="sticky-cta cta ui" id="sticky-cta">
-  <a class="pill" href="mailto:anshurajbisoyi98@gmail.com">Email me</a>
-  <a class="round" href="mailto:anshurajbisoyi98@gmail.com" aria-label="Email me">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
-  </a>
-</div>
-<p class="toast ui" id="toast" role="status" aria-live="polite"></p>
-<div class="veil" id="veil" aria-hidden="true"></div>
 </body>
 </html>
