@@ -102,7 +102,7 @@
 .missions-track { display: block; }
 .pass { position: relative; height: 100svh; min-height: 620px; overflow: hidden; }
 .pass-media { position: absolute; inset: 0; }
-.pass-media video { width: 100%; height: 100%; object-fit: cover; }
+.pass-media video, .pass-media img { width: 100%; height: 100%; object-fit: cover; }
 .pass-media::after { content: ''; position: absolute; inset: 0; background: rgb(7 8 11 / .2); }
 .pass-count { position: absolute; z-index: 2; top: 76px; right: var(--margin); }
 .pass-body { position: absolute; z-index: 2; inset: auto 0 0 0; }
