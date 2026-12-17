@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 
-const EMAIL = 'anshurajbisoyi@gmail.com';
+const EMAIL = 'anshurajbisoyi98@gmail.com';
 
 export function copyEmail() {
   const toast = document.getElementById('toast')!;
