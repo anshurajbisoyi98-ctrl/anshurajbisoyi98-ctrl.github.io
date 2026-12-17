@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Draws one world on a transparent square, for the still pictures in public/worlds. See render-stills.cjs. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Still</title>
+<style>html, body { margin: 0; background: transparent; } #stage { position: fixed; inset: 0; width: 100%; height: 100%; } .slot { position: fixed; inset: 8%; }</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="slot" data-role="chapter"></div>
+<script type="module">
+  import { createStage } from '/src/stage.ts';
+  const name = new URLSearchParams(location.search).get('world');
+  document.querySelector('.slot').dataset.world = name;
+  createStage(document.getElementById('stage'), true);
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { document.body.dataset.ready = '1'; }, 300)));
+</script>
+</body>
+</html>

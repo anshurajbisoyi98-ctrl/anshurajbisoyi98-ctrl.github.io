@@ -1,8 +1,0 @@
-[
-  {"viewport":[1440,900],"reduced":true},
-  {"goto":true,"wait":4000,"shot":"r01-hero"},
-  {"name":"state","eval":"({cls:document.documentElement.className, pre:!!document.getElementById('preloader') && getComputedStyle(document.getElementById('preloader')).display, valuesPinned: document.getElementById('values').classList.contains('is-pinned'), hz: document.getElementById('missions').classList.contains('is-horizontal'), h: document.documentElement.scrollHeight})"},
-  {"name":"values","eval":"scrollTo(0,document.getElementById('values').getBoundingClientRect().top+scrollY)","sleep":1200,"shot":"r02-values"},
-  {"name":"missions","eval":"scrollTo(0,document.querySelector('.pass').getBoundingClientRect().top+scrollY)","sleep":1200,"shot":"r03-pass"},
-  {"name":"hidden","eval":"[...document.querySelectorAll('main h1, main h2, main h3, main p, main dd, main td')].filter(e=>{const c=getComputedStyle(e); return c.opacity==='0'||c.visibility==='hidden'}).length"}
-]
