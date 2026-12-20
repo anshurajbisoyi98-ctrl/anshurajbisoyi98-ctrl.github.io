@@ -27,13 +27,13 @@
 <a class="skip" href="#work">Skip to the work</a>
 <canvas id="stage" aria-hidden="true"></canvas>
 
-<header class="top">
-  <a href="https://app.doorsteproas.dev">Doorstep ROAS app</a>
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav>
-</header>
-
 <main>
+<div class="stack">
 <section class="hero" id="top" aria-labelledby="name">
+  <header class="top">
+    <a href="https://app.doorsteproas.dev">Doorstep ROAS app</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav>
+  </header>
   <h1 id="name">Anshu <span>Raj Bisoyi</span></h1>
   <nav class="line-up" aria-label="Featured projects">
     <a href="#work"><span class="slot" data-world="doorstep" data-role="hero"><img src="/worlds/doorstep.webp" alt="" width="900" height="900"></span><b>Doorstep ROAS</b></a>
@@ -146,10 +146,14 @@
   </div>
 </section>
 
+</div>
+
 <section class="plain more" aria-labelledby="h-more">
   <h2 id="h-more">More projects</h2>
   <ul class="others">
+    <li><h3>Campaign budget agent</h3><p>Built for HackerRank Orchestrate: it tells a marketing agency where to spend each client’s remaining budget. Models read the briefs and the ads. Plain code handles dates, caps and money, and checks every figure the models write.</p><p class="made">Python, Gemini, vision models <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/orchestrate" aria-label="Code for the campaign budget agent">Code</a></p></li>
     <li><h3>MargMitra</h3><p>A prototype that uses AI to help people choose a safer way to travel. Semifinalist at AWS AI for Bharat and first place at the Scrap to Scale Ideathon.</p><p class="made">AI/ML, AWS, Node.js</p></li>
+    <li><h3>Prison Life: Blackwater</h3><p>A top-down prison game for macOS. Guards see only where they face, the days run on a clock, and you dig out in short holds while no one is looking.</p><p class="made">C++20, raylib <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/hardtime" aria-label="Code for Prison Life: Blackwater">Code</a></p></li>
     <li><h3>HeatMitra</h3><p>Warns outdoor workers of heat stress hours ahead, checks in during the shift, and calls for help if someone stops answering.</p><p class="made">Node.js <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/heatmitra" aria-label="Code for HeatMitra">Code</a></p></li>
     <li><h3>CarePoint</h3><p>Clinic appointments with fixed slots that can’t be booked twice, visit notes, and a desk view for the receptionist.</p><p class="made">React, Express, MongoDB <a class="text" href="https://21octsubmisiion.vercel.app">Open CarePoint</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/21octsubmisiion" aria-label="Code for CarePoint">Code</a></p></li>
     <li><h3>ResolveOps AI</h3><p>Sorts fintech incidents by searching past records two ways before suggesting a cause.</p><p class="made">Hybrid RAG, Redis, MongoDB</p></li>
@@ -163,7 +167,15 @@
     <p class="mail"><a id="email" href="mailto:anshurajbisoyi98@gmail.com">anshurajbisoyi98@gmail.com</a></p>
     <p class="acts"><button class="button" type="button" id="copy">Copy email</button> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl" rel="me">GitHub</a> <a class="text" href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371" rel="me">LinkedIn</a> <span id="copied" role="status"></span></p>
   </div>
-  <p class="about">I work from Ghaziabad, India, mostly in Python, JavaScript, C++ and SQL. I also run the Malhar Cultural Club as its president, with events for more than 100 people. Education: B.Tech in computer science (AI and ML), Mirai School of Technology.</p>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Ghaziabad, India</dd></div>
+    <div><dt>Languages</dt><dd>Python, JavaScript, C++, SQL</dd></div>
+    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Flask, FastAPI, PostgreSQL, MongoDB, Redis, ChromaDB, Three.js, AWS</dd></div>
+    <div><dt>Open source</dt><dd>59 merged pull requests in 30 projects, counted on 17 December 2026</dd></div>
+    <div><dt>Hackathons</dt><dd>MargMitra: semifinalist at AWS AI for Bharat, first place at the Scrap to Scale Ideathon. Jal-Sathi: Smart India Hackathon 2026, with Team QubitX.</dd></div>
+    <div><dt>Leadership</dt><dd>President of the Malhar Cultural Club, with events for more than 100 people</dd></div>
+    <div><dt>Education</dt><dd>B.Tech in computer science (AI and ML), Mirai School of Technology</dd></div>
+  </dl>
   <nav class="line-up" aria-label="Back to a project">
     <a href="#work"><span class="slot" data-world="doorstep" data-role="close"><img src="/worlds/doorstep.webp" alt="" width="900" height="900" loading="lazy"></span><b>Doorstep ROAS</b></a>
     <a href="#jal-sathi"><span class="slot" data-world="water" data-role="close"><img src="/worlds/water.webp" alt="" width="900" height="900" loading="lazy"></span><b>Jal-Sathi</b></a>
