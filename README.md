@@ -9,10 +9,15 @@ The link to the deployed Doorstep ROAS app, https://app.doorsteproas.dev, sits a
 ## How it is built
 
 - Vite and TypeScript, with Three.js as the only runtime dependency.
-- One WebGL canvas for the whole page. Every element with `data-world` in `index.html` is a slot, and each world is drawn into whichever of its slots is nearest the middle of the window, so the layout stays in CSS.
+- One WebGL canvas for the whole page. Every element with `data-world` in `index.html` is a slot, and each world is drawn into every one of its slots that is on screen, so the layout stays in CSS.
+- The sections from the opening to the open-source list are sheets that stack: each stays put once its end is in view, and the next slides up over it. The renderer clips each world to the uncovered part of its own sheet. Scrolling stays native.
 - The worlds are in `src/worlds/`. They are made from primitives, extrusions and instanced meshes in code; there are no imported models. `src/worlds/kit.ts` holds the shared materials and helpers.
 - The pixel ratio is capped, drawing stops when no world is on screen or the tab is hidden, and the resolution drops on a slow machine.
 - Without WebGL or JavaScript, still pictures of the same worlds (`public/worlds/*.webp`) stay in place and all text and links work. With reduced motion turned on, the worlds don't animate or move with the page.
+
+## Design
+
+`DESIGN.md` describes the colours, type, spacing, components and scroll rules in the DESIGN.md format, so changes, by hand or by an AI agent, stay consistent with the rest of the site.
 
 ## Run it
 
