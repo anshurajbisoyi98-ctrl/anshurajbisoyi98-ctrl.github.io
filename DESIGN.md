@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: doorsteproas-dev
-description: The portfolio of Anshu Raj Bisoyi. A marigold opening with the name set huge in Shrikhand, four miniature worlds modelled in code standing under it, then one full-colour sheet per world with a control that works. Sheets stack as you scroll; each world is clipped to its own sheet. Depth comes from the 3D and from colour changing, never from shadows on interface parts.
+description: The portfolio of Anshu Raj Bisoyi. A marigold opening with the name set huge in Shrikhand, five miniature worlds modelled in code standing under it, then one full-colour sheet per world with a control that works. Sheets stack as you scroll; each world is clipped to its own sheet. Depth comes from the 3D and from colour changing, never from shadows on interface parts.
 
 colors:
   ink: "#2a1020"
@@ -20,6 +20,8 @@ colors:
   ice-soft: "#c3d5f2"
   ice-action: "#ff8a5c"
   call-ground: "#f79ab4"
+  cricket-ground: "#c3e26a"
+  cricket-soft: "#34470f"
   call-soft: "#55182f"
   shadow-tint: "#2b0f1c"
 
@@ -108,9 +110,9 @@ components:
 
 ## Overview
 
-A portfolio that shows work instead of describing it. The first screen is the name on marigold with four small worlds standing under it: a house front with parcels and a delivery tempo (Doorstep ROAS), a cut through farmland down to the water table (Jal-Sathi), sea ice with an icebreaker (Aurora) and a room with a ringing telephone (Hang Up). Every world is modelled in code with Three.js. Nothing is a stock render or a third-party model.
+A portfolio that shows work instead of describing it. The first screen is the name on marigold with five small worlds standing under it: a house front with parcels and a delivery tempo (Doorstep ROAS), a cricket lane with the score chalked on the wall (Gullycast), a cut through farmland down to the water table (Jal-Sathi), sea ice with an icebreaker (Aurora) and a room with a ringing telephone (Hang Up). Every world is modelled in code with Three.js. Nothing is a stock render or a third-party model.
 
-Each world then gets a sheet of its own colour with real text and one control that changes the model: a switch, a slider, a button. The open-source sheet lists merged pull requests in plain words. The page closes on marigold again, with contact details, a short fact list and the four worlds once more.
+Each world then gets a sheet of its own colour with real text and one control that changes the model: a switch, a slider, a button. The open-source sheet lists merged pull requests in plain words. The page closes on marigold again, with contact details, a short fact list and the five worlds once more.
 
 **Key characteristics**
 - Marigold opening and close, one saturated ground per world, paper for reading sections. The colour change is the divider: no rules or boxes between sections.
@@ -124,6 +126,7 @@ Each world then gets a sheet of its own colour with real text and one control th
 - **Marigold** (`{colors.marigold}`): opening and contact. The brand colour.
 - **Doorstep green** (`{colors.doorstep-ground}`) with warm white text.
 - **Water blue** (`{colors.water-ground}`) with ink text.
+- **Cricket lime** (`{colors.cricket-ground}`) with ink text; the score is set in Shrikhand in ink, not marigold, which would vanish on lime.
 - **Ice navy** (`{colors.ice-ground}`) with white text and a coral action colour.
 - **Call pink** (`{colors.call-ground}`) with ink text.
 - **Paper** (`{colors.paper}`): open source and more projects, where reading comes first.
@@ -157,7 +160,7 @@ Each world then gets a sheet of its own colour with real text and one control th
 
 ## Scroll
 
-The sheets stack. The opening, the four worlds and the open-source list each sit in `.stack`:
+The sheets stack. The opening, the five worlds and the open-source list each sit in `.stack`:
 
 1. A sheet scrolls normally until its end is in view, then stays put. A sheet taller than the window (phones) first scrolls to its last line; the script sets `--pin` to `min(0, window height − sheet height)`.
 2. A gap of `{spacing.hold-desktop}` (`{spacing.hold-phone}` on phones) lets you stay with a world before the next sheet arrives.
@@ -174,7 +177,7 @@ Rules:
 These follow the animate skill in Motion's AI Kit (`npx motion-ai`), applied without adding the `motion` package, because CSS and one scroll listener already do the job:
 
 - Animate only `transform`, `scale` and `opacity` for movement. Colours may fade with a CSS `transition`.
-- Small controls take 150 to 200 ms with `--out`; nothing in the page UI runs longer than 300 ms. The worlds' own animations (parcels dropping, ice breaking) can be longer, since they are the content.
+- Small controls take 150 to 200 ms with `--out`; nothing in the page UI runs longer than 300 ms. The worlds' own animations (parcels dropping, a ball bowled, ice breaking) can be longer, since they are the content.
 - Every animation shows a change: a pressed button, a new ROAS mode, a sheet being covered. None is decoration.
 - Per-frame code (the sheet scale, the renderer) uses plain `for` loops and allocates nothing it can avoid.
 - `prefers-reduced-motion: reduce` cuts transitions to nothing, stops the sheet scale and shows still worlds.
@@ -218,8 +221,8 @@ No shadows on buttons, cards or text. No glass, no blur.
 
 Checked at 1440×810, 1280×640, 768×1024, 844×390, 375×760 and 320×600: no sideways scrolling, nothing clipped, tap targets at least 44px.
 
-- **Desktop**: the name on one line, four worlds in a row, sheets one screen tall.
-- **Upright tablets and phones**: the name on two lines that each fill the width, Doorstep ROAS large and the other three in a row under it, sheets taller than the window.
+- **Desktop**: the name on one line, five worlds in a row, sheets one screen tall.
+- **Upright tablets and phones**: the name on two lines that each fill the width, Doorstep ROAS large and the other four in a row under it, sheets taller than the window.
 - **Phones on their side**: the model stays beside the words and sticks while they scroll.
 
 ## Iteration Guide

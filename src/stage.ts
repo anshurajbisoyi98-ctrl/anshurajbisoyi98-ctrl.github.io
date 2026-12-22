@@ -7,9 +7,10 @@ import { doorstep } from './worlds/doorstep';
 import { water } from './worlds/water';
 import { ice } from './worlds/ice';
 import { call } from './worlds/call';
+import { cricket } from './worlds/cricket';
 
 const TALL = 10, TILT = 0.44, FOV = 16; // window height in world units, how far we look down, lens
-const makers = { doorstep, water, ice, call };
+const makers = { doorstep, cricket, water, ice, call };
 export type Name = keyof typeof makers;
 
 interface Slot { el: HTMLElement; role: string; born: number }
@@ -85,15 +86,15 @@ export function createStage(canvas: HTMLCanvasElement, calm: boolean) {
   // minus whatever the next sheet already covers), so a world never spills onto a neighbouring colour.
   interface View { a: Actor; slot: Slot; index: number; x: number; y: number; w: number; h: number }
   const sections = [...document.querySelectorAll<HTMLElement>('section')];
-  const sheetOf = new Map<HTMLElement, [HTMLElement, HTMLElement | null]>();
-  actors.forEach((a) => a.slots.forEach((s) => { const own = s.el.closest('section')!; sheetOf.set(s.el, [own, sections[sections.indexOf(own) + 1] ?? null]); }));
+  const sheetOf = new Map<HTMLElement, [HTMLElement | null, HTMLElement | null]>(); // no section (the stills tool): the whole window
+  actors.forEach((a) => a.slots.forEach((s) => { const own = s.el.closest<HTMLElement>('section'); sheetOf.set(s.el, [own, own && (sections[sections.indexOf(own) + 1] ?? null)]); }));
 
   function gather() {
     const groups = new Map<string, { clip: number[]; views: View[] }>();
     actors.forEach((a, index) => a.slots.forEach((slot) => {
       const r = slot.el.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      const [own, next] = sheetOf.get(slot.el)!, sec = own.getBoundingClientRect();
+      const [own, next] = sheetOf.get(slot.el)!, sec = own ? own.getBoundingClientRect() : { left: 0, top: 0, right: vw, bottom: vh };
       const l = Math.max(0, sec.left), rt = Math.min(vw, sec.right), t = Math.max(0, sec.top), b = Math.min(vh, sec.bottom, next ? next.getBoundingClientRect().top : vh);
       if (rt - l < 1 || b - t < 1 || r.top > b + 40 || r.bottom < t - 40) return;
       const clip = [Math.floor(l), Math.floor(t), Math.ceil(rt), Math.ceil(b)], key = clip.join();
@@ -163,7 +164,7 @@ export function createStage(canvas: HTMLCanvasElement, calm: boolean) {
   };
 }
 
-const floorOf = (name: Name) => ({ doorstep: -1.07, water: -6.41, ice: -1.72, call: -0.56 })[name];
+const floorOf = (name: Name) => ({ doorstep: -1.07, cricket: -0.56, water: -6.41, ice: -1.72, call: -0.56 })[name];
 const backOut = (t: number) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 const bounce = (t: number) => (t < 0.55 ? (t / 0.55) ** 2 : 1 - 0.12 * Math.sin(((t - 0.55) / 0.45) * Math.PI) * (1 - (t - 0.55) / 0.9));
 

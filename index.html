@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anshu Raj Bisoyi: AI tools, web apps and 3D for the browser</title>
-<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. See Doorstep ROAS, Jal-Sathi, Aurora and Hang Up as small working worlds, and merged open-source work.">
+<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. See Doorstep ROAS, Gullycast, Jal-Sathi, Aurora and Hang Up as small working worlds, and merged open-source work.">
 <link rel="canonical" href="https://doorsteproas.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doorsteproas.dev/">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://doorsteproas.dev/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The name Anshu Raj Bisoyi on marigold yellow, above four miniature worlds: a house with parcels, a cut through the ground, sea ice and a ringing telephone.">
+<meta property="og:image:alt" content="The name Anshu Raj Bisoyi on marigold yellow, above five miniature worlds: a house with parcels, a cricket lane, a cut through the ground, sea ice and a ringing telephone.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffbe2e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,6 +37,7 @@
   <h1 id="name">Anshu <span>Raj Bisoyi</span></h1>
   <nav class="line-up" aria-label="Featured projects">
     <a href="#work"><span class="slot" data-world="doorstep" data-role="hero"><img src="/worlds/doorstep.webp" alt="" width="900" height="900"></span><b>Doorstep ROAS</b></a>
+    <a href="#gullycast"><span class="slot" data-world="cricket" data-role="hero"><img src="/worlds/cricket.webp" alt="" width="900" height="900"></span><b>Gullycast</b></a>
     <a href="#jal-sathi"><span class="slot" data-world="water" data-role="hero"><img src="/worlds/water.webp" alt="" width="900" height="900"></span><b>Jal-Sathi</b></a>
     <a href="#aurora"><span class="slot" data-world="ice" data-role="hero"><img src="/worlds/ice.webp" alt="" width="900" height="900"></span><b>Aurora</b></a>
     <a href="#hang-up"><span class="slot" data-world="call" data-role="hero"><img src="/worlds/call.webp" alt="" width="900" height="900"></span><b>Hang Up</b></a>
@@ -67,7 +68,24 @@
   </div>
 </section>
 
-<section class="world flip w-water" id="jal-sathi" aria-labelledby="h-water">
+<section class="world flip w-cricket" id="gullycast" aria-labelledby="h-cricket">
+  <div class="inner">
+    <div class="slot" data-world="cricket" data-role="chapter"><img src="/worlds/cricket.webp" alt="A lane between two painted houses with a cricket pitch chalked on it, stumps, a bat, a red crate and the score written on a slate on the wall." width="900" height="900"></div>
+    <div class="say">
+      <h2 id="h-cricket">Gullycast</h2>
+      <p class="lead">Every ball reaches every fan the moment it is bowled.</p>
+      <p>A live cricket match centre with fan rooms, predictions and the win chance after every ball. If your network drops, the balls you missed come back in order. Two servers share the match through Redis, and if the one bowling stops, the other takes over. The AI commentary may only use what happened on the ball.</p>
+      <div class="control">
+        <p class="reading" aria-live="polite"><strong id="ball-score">38/1</strong> <span><span id="ball-note">after 5 overs</span>.<br>Gully XI, a sample match.</span></p>
+        <button class="button" type="button" id="bowl">Bowl the next ball</button>
+      </div>
+      <p class="acts"><a class="text" href="https://gullycast.doorsteproas.dev">Watch the live match</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/gullycast" aria-label="Code for Gullycast">Code</a></p>
+      <p class="made">TypeScript, React, Fastify, WebSockets, PostgreSQL, Redis, LLM APIs</p>
+    </div>
+  </div>
+</section>
+
+<section class="world w-water" id="jal-sathi" aria-labelledby="h-water">
   <div class="inner">
     <div class="slot" data-world="water" data-role="chapter"><img src="/worlds/water.webp" alt="A block of farmland cut open to show layers of soil, a well, a hand pump and the water table below." width="900" height="900"></div>
     <div class="say">
@@ -84,7 +102,7 @@
   </div>
 </section>
 
-<section class="world w-ice" id="aurora" aria-labelledby="h-ice">
+<section class="world flip w-ice" id="aurora" aria-labelledby="h-ice">
   <div class="inner">
     <div class="slot" data-world="ice" data-role="chapter"><img src="/worlds/ice.webp" alt="A block of sea covered in broken ice, with a red icebreaker following a marked route through it." width="900" height="900"></div>
     <div class="say">
@@ -97,7 +115,7 @@
   </div>
 </section>
 
-<section class="world flip w-call" id="hang-up" aria-labelledby="h-call">
+<section class="world w-call" id="hang-up" aria-labelledby="h-call">
   <div class="inner">
     <div class="slot" data-world="call" data-role="chapter"><img src="/worlds/call.webp" alt="A small teal room at night with a large red telephone ringing on a table." width="900" height="900"></div>
     <div class="say">
@@ -169,8 +187,8 @@
   </div>
   <dl class="facts">
     <div><dt>Based in</dt><dd>Ghaziabad, India</dd></div>
-    <div><dt>Languages</dt><dd>Python, JavaScript, C++, SQL</dd></div>
-    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Flask, FastAPI, PostgreSQL, MongoDB, Redis, ChromaDB, Three.js, AWS</dd></div>
+    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, SQL</dd></div>
+    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Fastify, Flask, FastAPI, PostgreSQL, MongoDB, Redis, ChromaDB, Three.js, AWS</dd></div>
     <div><dt>Open source</dt><dd>59 merged pull requests in 30 projects, counted on 17 December 2026</dd></div>
     <div><dt>Hackathons</dt><dd>MargMitra: semifinalist at AWS AI for Bharat, first place at the Scrap to Scale Ideathon. Jal-Sathi: Smart India Hackathon 2026, with Team QubitX.</dd></div>
     <div><dt>Leadership</dt><dd>President of the Malhar Cultural Club, with events for more than 100 people</dd></div>
@@ -178,6 +196,7 @@
   </dl>
   <nav class="line-up" aria-label="Back to a project">
     <a href="#work"><span class="slot" data-world="doorstep" data-role="close"><img src="/worlds/doorstep.webp" alt="" width="900" height="900" loading="lazy"></span><b>Doorstep ROAS</b></a>
+    <a href="#gullycast"><span class="slot" data-world="cricket" data-role="close"><img src="/worlds/cricket.webp" alt="" width="900" height="900" loading="lazy"></span><b>Gullycast</b></a>
     <a href="#jal-sathi"><span class="slot" data-world="water" data-role="close"><img src="/worlds/water.webp" alt="" width="900" height="900" loading="lazy"></span><b>Jal-Sathi</b></a>
     <a href="#aurora"><span class="slot" data-world="ice" data-role="close"><img src="/worlds/ice.webp" alt="" width="900" height="900" loading="lazy"></span><b>Aurora</b></a>
     <a href="#hang-up"><span class="slot" data-world="call" data-role="close"><img src="/worlds/call.webp" alt="" width="900" height="900" loading="lazy"></span><b>Hang Up</b></a>
