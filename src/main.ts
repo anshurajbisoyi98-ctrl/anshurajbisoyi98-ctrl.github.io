@@ -1,5 +1,6 @@
 import './style.css';
 import type { Name } from './stage';
+import { score } from './over';
 
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +31,16 @@ function showLevel() {
 }
 level.addEventListener('input', showLevel);
 showLevel();
+
+const said: Record<number, string> = { 0: 'no run', 1: 'one run', 2: 'two runs', 4: 'four', 6: 'six, over the wall', 7: 'out, bowled' };
+let bowled = 0;
+function bowl() {
+  const s = score(++bowled), overs = s.overs.endsWith('.0') ? s.overs.slice(0, -2) : s.overs;
+  $('#ball-score').textContent = `${s.runs}/${s.wickets}`;
+  $('#ball-note').textContent = `after ${overs} overs: ${said[s.last]}`;
+  set('cricket', bowled);
+}
+$('#bowl').addEventListener('click', bowl);
 
 let seed = 3;
 $('#break-ice').addEventListener('click', () => { set('ice', ++seed); });
@@ -119,5 +130,8 @@ else document.fonts.ready.then(() => import('./stage')).then(({ createStage }) =
   set = stage.set;
   root.classList.add('js', 'gl'); // 'js' again in case the six-second fallback in index.html already showed the stills
   showLevel();
-  stage.onHold((name) => { if (name === 'doorstep' && !calm) setTimeout(() => { if (!touched) showRoas(1); }, 900); });
+  stage.onHold((name) => {
+    if (name === 'doorstep' && !calm) setTimeout(() => { if (!touched) showRoas(1); }, 900);
+    if (name === 'cricket' && !calm) setTimeout(() => { if (!bowled) bowl(); }, 700);
+  });
 }).catch(still);
