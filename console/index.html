@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anshu Raj Bisoyi</title>
+<meta name="claude:search" content="Portfolio of Anshu Raj Bisoyi, shown as one machined aluminium console. Turn the channel selector, slide two faders and watch the Doorstep ROAS budget decision change on the display, or flip a switch for a plain one-page résumé.">
+<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. Run a working model of Doorstep ROAS, or flip to the one-page résumé.">
+<meta name="theme-color" content="#dfe0dc">
+<link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The plain page is the résumé. The console is added only when scripts run and the address doesn't ask for the résumé. -->
+<script>if (location.hash !== '#resume') document.documentElement.classList.add('console')</script>
+<link rel="stylesheet" href="./src/style.css">
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+<button class="flip" id="flip" type="button" hidden>Résumé view</button>
+
+<main>
+<header class="panel" id="panel">
+  <div class="metal" id="metal" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 699px)" srcset="./assets/tall.webp" width="1240" height="2635">
+      <img id="base" src="./assets/wide.webp" width="2640" height="1456" alt="" fetchpriority="high">
+    </picture>
+    <i class="lamp" id="lamp"></i>
+    <i class="on k1"></i><i class="on k2"></i><i class="on t1"></i><i class="on t2"></i>
+  </div>
+
+  <h1>Anshu <span>Raj Bisoyi</span></h1>
+  <p class="lead">I build AI tools, full-stack web apps and 3D for the browser.</p>
+
+  <p class="keys">
+    <a class="key k1" id="open" href="https://app.doorsteproas.dev">Open Doorstep ROAS</a>
+    <a class="key k2 hw" id="read" href="#resume">Read the résumé</a>
+  </p>
+
+  <button class="toggle t1 hw" id="sound" type="button" role="switch" aria-checked="false"><span>Sound</span></button>
+  <button class="toggle t2 hw" id="resume" type="button" role="switch" aria-checked="false"><span>Résumé</span></button>
+
+  <section class="screen hw" id="screen" aria-label="Display">
+    <div class="view" id="view-1">
+      <p class="cap"><span>Doorstep ROAS</span><span>Invented sample brand</span></p>
+      <p class="say" id="say" aria-live="polite">Move ₹42,000 to B. ₹18,000 waits.</p>
+      <div class="lanes" id="lanes">
+        <div class="head" aria-hidden="true"><span></span><span class="axis" id="axis"></span><span>Best</span><span>Likely</span><span>Worst</span><span></span></div>
+        <div class="lane" id="lane-a"></div>
+        <div class="lane" id="lane-b"></div>
+        <div class="limit" id="limit-line" aria-hidden="true"><b></b></div>
+      </div>
+      <p class="why" id="why">A is likely at 1.86x, not the 3.10x Meta reports.</p>
+    </div>
+    <div class="view" id="view-other" hidden>
+      <p class="cap"><span id="o-name"></span><span>Working display comes next</span></p>
+      <p class="say" id="o-say"></p>
+      <p class="why" id="o-why"></p>
+    </div>
+  </section>
+
+  <div class="fader f1 hw" id="f1">
+    <label for="limit">Client’s limit</label><output for="limit" id="limit-out">2.00x</output>
+    <input id="limit" type="range" min="1" max="3.2" step="0.05" value="2">
+    <i class="cap-img" aria-hidden="true"></i>
+  </div>
+  <div class="fader f2 hw" id="f2">
+    <label for="back">A’s returned parcels</label><output for="back" id="back-out">32 of 80</output>
+    <input id="back" type="range" min="0" max="80" step="1" value="32">
+    <i class="cap-img" aria-hidden="true"></i>
+  </div>
+
+  <div class="knob hw" id="knob" aria-hidden="true"><i id="pointer"></i></div>
+  <svg class="leads hw" id="leads" aria-hidden="true"></svg>
+  <fieldset class="channels hw" id="channels">
+    <legend class="vh">Channel</legend>
+    <label><input type="radio" name="ch" value="0" checked><span>Doorstep ROAS</span></label>
+    <label><input type="radio" name="ch" value="1"><span>Gullycast</span></label>
+    <label><input type="radio" name="ch" value="2"><span>Triage Alert</span></label>
+    <label><input type="radio" name="ch" value="3"><span>Budget agent</span></label>
+    <label><input type="radio" name="ch" value="4"><span>Aurora</span></label>
+  </fieldset>
+</header>
+
+<article class="dossier" id="doorstep" aria-labelledby="h-doorstep">
+  <div class="about">
+    <h2 id="h-doorstep">Doorstep ROAS</h2>
+    <p class="big">Meta counts a cash-on-delivery order as a sale, even when the parcel comes back.</p>
+    <p>I built a weekly budget memo for Indian brands that sell cash on delivery. It takes the returns off, then says how much ad budget to move now and how much should wait.</p>
+    <p class="links"><a href="https://app.doorsteproas.dev">Open the app</a> <a href="https://doorstep-roas.netlify.app">Website and demo</a> <a href="https://github.com/anshurajbisoyi98-ctrl/newproject">Code</a></p>
+    <p class="stack">Python, Flask, PostgreSQL, LLM APIs, Three.js</p>
+  </div>
+
+  <div class="file">
+    <div class="two hw" role="group" aria-label="Dossier">
+      <button type="button" data-side="does" aria-pressed="true">What it does</button>
+      <button type="button" data-side="built" aria-pressed="false">How it’s built</button>
+      <i aria-hidden="true"></i>
+    </div>
+
+    <div class="side" id="does">
+      <dl class="sums">
+        <div><dt>What Meta reports</dt><dd>3.10x</dd></div>
+        <div class="hit"><dt>Likely, after returns</dt><dd>1.86x</dd></div>
+        <div><dt>The client’s limit</dt><dd>2.00x</dd></div>
+      </dl>
+      <p class="fine">Return on ad spend for ad set A of an invented sample brand. At 1.86x it’s under the limit, so its money waits until the parcels in transit settle.</p>
+    </div>
+
+    <div class="side" id="built" hidden>
+      <ol class="flow">
+        <li class="code"><b>Files come in</b>Meta export, orders and courier status. Names, phones and addresses are dropped as each file is read.</li>
+        <li class="model"><b>A model reads the client’s message</b>English or Hinglish. It returns each rule with the exact words it came from. It never sees an order.</li>
+        <li class="code"><b>Code checks every quote</b>A rule whose words or number aren’t in the message is dropped.</li>
+        <li class="person"><b>A person confirms the rules</b></li>
+        <li class="code"><b>Code does the maths</b>Exact fractions, a worst case for parcels in transit, and money only where the worst case still meets the limit.</li>
+        <li class="code"><b>The memo is saved</b>PostgreSQL keeps it, so a week later you can check whether it was right.</li>
+      </ol>
+      <p class="fine">110 tests passed and 5 were skipped for missing local services, run on 24 December 2026.</p>
+    </div>
+  </div>
+
+  <section class="bench" aria-labelledby="h-bench">
+    <h3 id="h-bench">Broke a client’s rule, in 40 test cases</h3>
+    <div class="runs">
+      <p><b>0</b><span>This tool</span></p><i class="dots" data-bad="0" aria-hidden="true"></i>
+      <p><b>7</b><span>Gemini 3.5 Flash-Lite, one prompt</span></p><i class="dots" data-bad="7" aria-hidden="true"></i>
+    </div>
+    <p class="fine">All 40 cases are invented, and that is a small, fast model. The tool was given each rule, while the model had to read them from a note. There are no results from real accounts yet. <a href="https://github.com/anshurajbisoyi98-ctrl/newproject#how-well-it-works">Method and full table</a></p>
+  </section>
+</article>
+
+<section class="work" aria-labelledby="h-work">
+  <h2 id="h-work">Other work</h2>
+  <ul>
+    <li><h3>Gullycast</h3><p>A live cricket match centre. If your connection drops, the balls you missed come back in order, and if one server dies the other takes over.</p><p class="stack">TypeScript, React, Fastify, WebSockets, PostgreSQL, Redis</p><p class="links"><a href="https://gullycast.doorsteproas.dev">Live match</a> <a href="https://github.com/anshurajbisoyi98-ctrl/gullycast">Code</a></p></li>
+    <li><h3>Triage Alert Line</h3><p>Phones the duty doctor about an urgent patient, in English or Hindi, and tries the next doctor if nobody answers. A draft on made-up data, not for clinical use.</p><p class="stack">TypeScript, Express, Twilio, Groq</p><p class="links"><a href="https://github.com/anshurajbisoyi98-ctrl/triage-alert-line">Code</a></p></li>
+    <li><h3>Campaign budget agent</h3><p>Decides where an agency’s remaining ad budget goes. It came 386th of 4,459 at HackerRank Orchestrate 2026, a 24-hour hackathon.</p><p class="stack">Python, Gemini, vision models</p><p class="links"><a href="https://github.com/anshurajbisoyi98-ctrl/orchestrate">Code</a></p></li>
+    <li><h3>Aurora</h3><p>Forecasts Antarctic sea ice and plans a ship’s route through it.</p><p class="stack">React, geospatial visualisation, routing</p></li>
+    <li><h3>Jal-Sathi</h3><p>Answers groundwater questions over WhatsApp, by voice or text in Hindi and English, from more than 4,000 government wells. I led Team QubitX, which built it for Smart India Hackathon 2026.</p><p class="stack">FastAPI, Gemini, SQLite, Twilio</p></li>
+    <li><h3>Hang Up</h3><p>Practise a scam call before the real one comes, in English or Hindi.</p><p class="stack">TypeScript, AWS Amplify</p><p class="links"><a href="https://hang-up.amplify.app">Take a call</a> <a href="https://github.com/anshurajbisoyi98-ctrl/hang-up">Code</a></p></li>
+  </ul>
+</section>
+
+<section class="oss" aria-labelledby="h-oss">
+  <h2 id="h-oss">68 pull requests merged into 32 <span style="white-space:nowrap">open-source</span> projects</h2>
+  <p>Counted on 24 December 2026, leaving out my own repositories. <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanshurajbisoyi98-ctrl+-user%3Aanshurajbisoyi98-ctrl&amp;type=pullrequests">Full list on GitHub</a></p>
+  <ul>
+    <li><a href="https://github.com/sympy/sympy/pull/31440">SymPy</a> <span>Moments of the Zeta distribution that diverge now return infinity.</span></li>
+    <li><a href="https://github.com/pydata/xarray/pull/11663">xarray</a> <span>Zarr fill-value masking options work when reading a DataTree.</span></li>
+    <li><a href="https://github.com/apache/iceberg-go/pull/2729">Apache Iceberg Go</a> <span>Partitions are inferred from footer bounds instead of written as null.</span></li>
+    <li><a href="https://github.com/jaegertracing/jaeger/pull/9795">Jaeger</a> <span>Sampling keeps its last strategies when the server returns a 503.</span></li>
+    <li><a href="https://github.com/foss42/apidash/pull/1847">API Dash</a> <span>OAuth2 access tokens no longer end up in the debug log.</span></li>
+    <li><a href="https://github.com/stdlib-js/stdlib/pull/16894">stdlib</a> <span>The chi distribution’s CDF factory rejects an invalid <code>k</code>. One of eleven merged there.</span></li>
+  </ul>
+</section>
+
+<section class="me" aria-labelledby="h-me">
+  <h2 id="h-me">About</h2>
+  <dl>
+    <div><dt>Education</dt><dd>B.Tech in computer science (AI and ML), 2025 to 2029, Hi-Tech Institute of Engineering &amp; Technology</dd></div>
+    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, C, SQL</dd></div>
+    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Fastify, Flask, FastAPI, PostgreSQL, MongoDB, Redis, Three.js, AWS, Twilio</dd></div>
+    <div><dt>Hackathons</dt><dd>Top 9% at HackerRank Orchestrate 2026. First place at the Scrap to Scale Ideathon 2025. Third place at the Hi-Tech Intercollege Hackathon 2025.</dd></div>
+    <div><dt>Leadership</dt><dd>President, Malhar Cultural Club, 2025 to 2026. NCC A and B certificates.</dd></div>
+    <div><dt>Based in</dt><dd>Ghaziabad, India</dd></div>
+  </dl>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Open to internships and collaborations</h2>
+  <p class="mail"><a href="mailto:anshurajbisoyi98@gmail.com">anshurajbisoyi98@gmail.com</a> <button class="hw" id="copy" type="button">Copy email</button></p>
+  <p class="links"><a href="https://github.com/anshurajbisoyi98-ctrl">GitHub</a> <a href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371">LinkedIn</a> <a href="https://leetcode.com/u/leetcode_joe/">LeetCode</a></p>
+</section>
+</main>
+</body>
+</html>
