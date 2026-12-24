@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anshu Raj Bisoyi: AI tools, web apps and 3D for the browser</title>
-<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. See Doorstep ROAS, Gullycast, Jal-Sathi, Aurora and Hang Up as small working worlds, and merged open-source work.">
+<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. See Doorstep ROAS, Gullycast, Triage Alert Line, Jal-Sathi and Hang Up as small working worlds, and merged open-source work.">
 <link rel="canonical" href="https://doorsteproas.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doorsteproas.dev/">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://doorsteproas.dev/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The name Anshu Raj Bisoyi on marigold yellow, above five miniature worlds: a house with parcels, a cricket lane, a cut through the ground, sea ice and a ringing telephone.">
+<meta property="og:image:alt" content="The name Anshu Raj Bisoyi on marigold yellow, above five miniature worlds: a house with parcels, a cricket lane, a hospital at night, a cut through the ground and a ringing telephone.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffbe2e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,8 +38,8 @@
   <nav class="line-up" aria-label="Featured projects">
     <a href="#work"><span class="slot" data-world="doorstep" data-role="hero"><img src="/worlds/doorstep.webp" alt="" width="900" height="900"></span><b>Doorstep ROAS</b></a>
     <a href="#gullycast"><span class="slot" data-world="cricket" data-role="hero"><img src="/worlds/cricket.webp" alt="" width="900" height="900"></span><b>Gullycast</b></a>
+    <a href="#triage"><span class="slot" data-world="ward" data-role="hero"><img src="/worlds/ward.webp" alt="" width="900" height="900"></span><b>Triage Alert Line</b></a>
     <a href="#jal-sathi"><span class="slot" data-world="water" data-role="hero"><img src="/worlds/water.webp" alt="" width="900" height="900"></span><b>Jal-Sathi</b></a>
-    <a href="#aurora"><span class="slot" data-world="ice" data-role="hero"><img src="/worlds/ice.webp" alt="" width="900" height="900"></span><b>Aurora</b></a>
     <a href="#hang-up"><span class="slot" data-world="call" data-role="hero"><img src="/worlds/call.webp" alt="" width="900" height="900"></span><b>Hang Up</b></a>
   </nav>
   <div class="intro">
@@ -85,32 +85,36 @@
   </div>
 </section>
 
-<section class="world w-water" id="jal-sathi" aria-labelledby="h-water">
+<section class="world w-ward" id="triage" aria-labelledby="h-ward">
+  <div class="inner">
+    <div class="slot" data-world="ward" data-role="chapter"><img src="/worlds/ward.webp" alt="A small hospital at night: a patient in bed beside a token board, and two duty rooms above where a red telephone rings on a doctor’s desk." width="900" height="900"></div>
+    <div class="say">
+      <h2 id="h-ward">Triage Alert Line</h2>
+      <p class="lead">Rings the doctor on duty when an urgent patient is waiting.</p>
+      <p>It asks one thing: are you coming, and in how many minutes? If the doctor can’t come or doesn’t pick up, it moves on to the next person. The AI only listens for the answer. Fixed rules decide who is urgent and who gets called, and the keypad works even when the AI doesn’t.</p>
+      <div class="control">
+        <p class="reading" id="duty-note" aria-live="polite">Token 57 is urgent. The first doctor’s phone is ringing.</p>
+        <button class="button" type="button" id="duty">Say you can’t come</button>
+      </div>
+      <p class="acts"><a class="text" href="https://github.com/anshurajbisoyi98-ctrl/triage-alert-line#readme">Get the practice line’s number</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/triage-alert-line" aria-label="Code for Triage Alert Line">Code</a></p>
+      <p class="made">TypeScript, Express, Twilio Conversation Relay, Groq. A draft on made-up data, not for clinical use.</p>
+    </div>
+  </div>
+</section>
+
+<section class="world flip w-water" id="jal-sathi" aria-labelledby="h-water">
   <div class="inner">
     <div class="slot" data-world="water" data-role="chapter"><img src="/worlds/water.webp" alt="A block of farmland cut open to show layers of soil, a well, a hand pump and the water table below." width="900" height="900"></div>
     <div class="say">
       <h2 id="h-water">Jal-Sathi</h2>
       <p class="lead">Groundwater is easy to overuse when nobody can see it.</p>
-      <p>Jal-Sathi shows the aquifer in 3D and answers questions about it. It searches indexed documents before it answers, so the reply comes from a source.</p>
+      <p>Ask by voice or text on WhatsApp, in Hindi or English, whether a borewell is a safe idea where you live. Jal-Sathi answers from the records of more than 4,000 government monitoring wells. On the web it also shows the aquifer in 3D.</p>
       <div class="control">
         <label for="level">Water table</label>
         <input id="level" type="range" min="0" max="100" value="72">
         <p class="reading" id="level-note" aria-live="polite">The hand pump and the well both have water.</p>
       </div>
-      <p class="made">RAG, Three.js. Built with Team QubitX for Smart India Hackathon 2026.</p>
-    </div>
-  </div>
-</section>
-
-<section class="world flip w-ice" id="aurora" aria-labelledby="h-ice">
-  <div class="inner">
-    <div class="slot" data-world="ice" data-role="chapter"><img src="/worlds/ice.webp" alt="A block of sea covered in broken ice, with a red icebreaker following a marked route through it." width="900" height="900"></div>
-    <div class="say">
-      <h2 id="h-ice">Aurora</h2>
-      <p class="lead">Forecasts Antarctic sea ice and plans a ship’s route through it.</p>
-      <p>The model here works too. Each press breaks the ice in a new pattern, and your browser finds the cheapest way across, where thick ice costs more than a detour.</p>
-      <div class="control"><button class="button" type="button" id="break-ice">Break the ice again</button></div>
-      <p class="made">React, geospatial visualisation, routing algorithms</p>
+      <p class="made">Python, FastAPI, Gemini, SQLite, Twilio, Three.js. I led Team QubitX, which built it for Smart India Hackathon 2026.</p>
     </div>
   </div>
 </section>
@@ -133,15 +137,15 @@
 
 <section class="plain" id="open-source" aria-labelledby="h-oss">
   <div class="head">
-    <h2 id="h-oss">59 pull requests merged into 30 open&#8209;source projects</h2>
-    <p>Counted on 17 December 2026, leaving out my own repositories. <a class="text" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanshurajbisoyi98-ctrl+-user%3Aanshurajbisoyi98-ctrl&amp;type=pullrequests">Check the full list on GitHub</a></p>
+    <h2 id="h-oss">68 pull requests merged into 32 open&#8209;source projects</h2>
+    <p>Counted on 24 December 2026, leaving out my own repositories. <a class="text" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanshurajbisoyi98-ctrl+-user%3Aanshurajbisoyi98-ctrl&amp;type=pullrequests">Check the full list on GitHub</a></p>
   </div>
   <div class="merged">
     <h3>Maths and science</h3>
     <ul>
       <li><a href="https://github.com/sympy/sympy/pull/31440"><b>SymPy</b><span>Moments of the Zeta distribution that diverge now return infinity.</span><i>#31440</i></a></li>
       <li><a href="https://github.com/qutip/qutip/pull/3155"><b>QuTiP</b><span>A bad <code>output_type</code> in <code>Qobj.eigenstates</code> raises a clear error.</span><i>#3155</i></a></li>
-      <li><a href="https://github.com/stdlib-js/stdlib/pull/16894"><b>stdlib</b><span>The chi distribution’s CDF factory returns <code>NaN</code> for an invalid <code>k</code>.</span><i>#16894</i></a></li>
+      <li><a href="https://github.com/stdlib-js/stdlib/pull/16894"><b>stdlib</b><span>The chi distribution’s CDF factory returns <code>NaN</code> for an invalid <code>k</code>. One of eleven merged there.</span><i>#16894</i></a></li>
       <li><a href="https://github.com/pydata/xarray/pull/11663"><b>xarray</b><span>Zarr fill-value masking options work when reading a DataTree.</span><i>#11663</i></a></li>
     </ul>
     <h3>Data and infrastructure</h3>
@@ -153,9 +157,15 @@
       <li><a href="https://github.com/holoviz/lumen/pull/2454"><b>Lumen</b><span>Clicking a chart with a slider reads the step that’s on screen.</span><i>#2454</i></a></li>
       <li><a href="https://github.com/OWASP/OWASP-Hunting/pull/148"><b>OWASP Hunting</b><span>One brief GitHub API error no longer fails the duplicate check.</span><i>#148</i></a></li>
     </ul>
+    <h3>Security</h3>
+    <ul>
+      <li><a href="https://github.com/foss42/apidash/pull/1847"><b>API Dash</b><span>OAuth2 access tokens no longer end up in the debug log.</span><i>#1847</i></a></li>
+      <li><a href="https://github.com/Open-Source-Kigali/osk-backend/pull/357"><b>OSK</b><span>The public stats endpoint now has a rate limit.</span><i>#357</i></a></li>
+    </ul>
     <h3>Apps people use</h3>
     <ul>
-      <li><a href="https://github.com/sugarlabs/musicblocks/pull/10889"><b>Music Blocks</b><span>Search handles boxes named with a number.</span><i>#10889</i></a></li>
+      <li><a href="https://github.com/Catrobat/Catroweb/pull/8541"><b>Catroweb</b><span>A double click no longer sends the same request twice. One of seven merged there.</span><i>#8541</i></a></li>
+      <li><a href="https://github.com/sugarlabs/musicblocks/pull/10889"><b>Music Blocks</b><span>Search handles boxes named with a number. One of five merged there.</span><i>#10889</i></a></li>
       <li><a href="https://github.com/fossasia/eventyay/pull/7949"><b>eventyay</b><span>Organisers can limit how many proposals each speaker sends.</span><i>#7949</i></a></li>
       <li><a href="https://github.com/ruxailab/RUXAILAB/pull/2771"><b>RUXAILAB</b><span>Long step titles stay on screen long enough to read.</span><i>#2771</i></a></li>
       <li><a href="https://github.com/c2siorg/imagelab/pull/636"><b>ImageLab</b><span>Opening a share link keeps your saved workspace. One of nine merged there.</span><i>#636</i></a></li>
@@ -169,8 +179,9 @@
 <section class="plain more" aria-labelledby="h-more">
   <h2 id="h-more">More projects</h2>
   <ul class="others">
-    <li><h3>Campaign budget agent</h3><p>Built for HackerRank Orchestrate: it tells a marketing agency where to spend each client’s remaining budget. Models read the briefs and the ads. Plain code handles dates, caps and money, and checks every figure the models write.</p><p class="made">Python, Gemini, vision models <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/orchestrate" aria-label="Code for the campaign budget agent">Code</a></p></li>
-    <li><h3>MargMitra</h3><p>A prototype that uses AI to help people choose a safer way to travel. Semifinalist at AWS AI for Bharat and first place at the Scrap to Scale Ideathon.</p><p class="made">AI/ML, AWS, Node.js</p></li>
+    <li><h3>Campaign budget agent</h3><p>Finished 386th of 4,459, the top 9%, at HackerRank Orchestrate, a 24-hour hackathon. It tells a marketing agency where to spend each client’s remaining budget. Models read the briefs and the ads. Plain code handles dates, caps and money, and checks every figure the models write.</p><p class="made">Python, Gemini, vision models <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/orchestrate" aria-label="Code for the campaign budget agent">Code</a></p></li>
+    <li><h3>MargMitra</h3><p>A prototype that helps women choose a safer route, using crime data mapped onto a grid of small hexagons. Semifinalist at AWS AI for Bharat and first place at the Scrap to Scale Ideathon.</p><p class="made">AWS Lambda, Bedrock, DynamoDB, H3</p></li>
+    <li><h3>Aurora</h3><p>Forecasts Antarctic sea ice and plans a ship’s route through it, where thick ice costs more than a detour.</p><p class="made">React, geospatial visualisation, routing algorithms</p></li>
     <li><h3>Prison Life: Blackwater</h3><p>A top-down prison game for macOS. Guards see only where they face, the days run on a clock, and you dig out in short holds while no one is looking.</p><p class="made">C++20, raylib <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/hardtime" aria-label="Code for Prison Life: Blackwater">Code</a></p></li>
     <li><h3>HeatMitra</h3><p>Warns outdoor workers of heat stress hours ahead, checks in during the shift, and calls for help if someone stops answering.</p><p class="made">Node.js <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/heatmitra" aria-label="Code for HeatMitra">Code</a></p></li>
     <li><h3>CarePoint</h3><p>Clinic appointments with fixed slots that can’t be booked twice, visit notes, and a desk view for the receptionist.</p><p class="made">React, Express, MongoDB <a class="text" href="https://21octsubmisiion.vercel.app">Open CarePoint</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/21octsubmisiion" aria-label="Code for CarePoint">Code</a></p></li>
@@ -183,22 +194,23 @@
   <h2 id="h-contact">Open to internships and collaborations</h2>
   <div class="reach">
     <p class="mail"><a id="email" href="mailto:anshurajbisoyi98@gmail.com">anshurajbisoyi98@gmail.com</a></p>
-    <p class="acts"><button class="button" type="button" id="copy">Copy email</button> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl" rel="me">GitHub</a> <a class="text" href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371" rel="me">LinkedIn</a> <span id="copied" role="status"></span></p>
+    <p class="acts"><button class="button" type="button" id="copy">Copy email</button> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl" rel="me">GitHub</a> <a class="text" href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371" rel="me">LinkedIn</a> <a class="text" href="https://leetcode.com/u/leetcode_joe/" rel="me">LeetCode</a> <span id="copied" role="status"></span></p>
   </div>
   <dl class="facts">
     <div><dt>Based in</dt><dd>Ghaziabad, India</dd></div>
-    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, SQL</dd></div>
-    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Fastify, Flask, FastAPI, PostgreSQL, MongoDB, Redis, ChromaDB, Three.js, AWS</dd></div>
-    <div><dt>Open source</dt><dd>59 merged pull requests in 30 projects, counted on 17 December 2026</dd></div>
-    <div><dt>Hackathons</dt><dd>MargMitra: semifinalist at AWS AI for Bharat, first place at the Scrap to Scale Ideathon. Jal-Sathi: Smart India Hackathon 2026, with Team QubitX.</dd></div>
-    <div><dt>Leadership</dt><dd>President of the Malhar Cultural Club, with events for more than 100 people</dd></div>
-    <div><dt>Education</dt><dd>B.Tech in computer science (AI and ML), Mirai School of Technology</dd></div>
+    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, C, SQL</dd></div>
+    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Express, Fastify, Flask, FastAPI, PostgreSQL, MongoDB, Redis, Three.js, AWS, Twilio</dd></div>
+    <div><dt>Tested with</dt><dd>pytest, Vitest, Mocha, Playwright, GitHub Actions</dd></div>
+    <div><dt>Open source</dt><dd>68 merged pull requests in 32 projects, counted on 24 December 2026</dd></div>
+    <div><dt>Hackathons</dt><dd>Top 9% at HackerRank Orchestrate 2026. First place at the Scrap to Scale Ideathon and semifinalist at AWS AI for Bharat, both with MargMitra. Third place at the Hi-Tech Intercollege Hackathon 2025. Led Team QubitX for Smart India Hackathon 2026.</dd></div>
+    <div><dt>Leadership</dt><dd>President of the Malhar Cultural Club, 2025 to 2026, with events for more than 100 people. NCC A and B certificates</dd></div>
+    <div><dt>Education</dt><dd>B.Tech in computer science (AI and ML), 2025 to 2029, Hi-Tech Institute of Engineering &amp; Technology (Mirai School of Technology)</dd></div>
   </dl>
   <nav class="line-up" aria-label="Back to a project">
     <a href="#work"><span class="slot" data-world="doorstep" data-role="close"><img src="/worlds/doorstep.webp" alt="" width="900" height="900" loading="lazy"></span><b>Doorstep ROAS</b></a>
     <a href="#gullycast"><span class="slot" data-world="cricket" data-role="close"><img src="/worlds/cricket.webp" alt="" width="900" height="900" loading="lazy"></span><b>Gullycast</b></a>
+    <a href="#triage"><span class="slot" data-world="ward" data-role="close"><img src="/worlds/ward.webp" alt="" width="900" height="900" loading="lazy"></span><b>Triage Alert Line</b></a>
     <a href="#jal-sathi"><span class="slot" data-world="water" data-role="close"><img src="/worlds/water.webp" alt="" width="900" height="900" loading="lazy"></span><b>Jal-Sathi</b></a>
-    <a href="#aurora"><span class="slot" data-world="ice" data-role="close"><img src="/worlds/ice.webp" alt="" width="900" height="900" loading="lazy"></span><b>Aurora</b></a>
     <a href="#hang-up"><span class="slot" data-world="call" data-role="close"><img src="/worlds/call.webp" alt="" width="900" height="900" loading="lazy"></span><b>Hang Up</b></a>
   </nav>
   <footer><span>© 2026 Anshu Raj Bisoyi</span> <span>Every world here is modelled in code with Three.js. Type: Shrikhand and Anek Latin, SIL Open Font License.</span></footer>

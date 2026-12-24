@@ -5,12 +5,12 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { clamp, follow, type World } from './worlds/kit';
 import { doorstep } from './worlds/doorstep';
 import { water } from './worlds/water';
-import { ice } from './worlds/ice';
+import { ward } from './worlds/ward';
 import { call } from './worlds/call';
 import { cricket } from './worlds/cricket';
 
 const TALL = 10, TILT = 0.44, FOV = 16; // window height in world units, how far we look down, lens
-const makers = { doorstep, cricket, water, ice, call };
+const makers = { doorstep, cricket, ward, water, call };
 export type Name = keyof typeof makers;
 
 interface Slot { el: HTMLElement; role: string; born: number }
@@ -140,7 +140,7 @@ export function createStage(canvas: HTMLCanvasElement, calm: boolean) {
         views.forEach(place);
         // Fit the shadow to what this sheet shows
         const mx = (area.x + area.y) / 2, my = (area.z + area.w) / 2, reach = Math.max(area.y - area.x, area.w - area.z) / 2 + 0.6, cam = sun.shadow.camera;
-        sun.target.position.set(mx, my, 0); sun.position.set(mx - 7, my + 11, 13);
+        sun.target.position.set(mx, my, 0); sun.position.set(mx - (views.some((v) => v.a.name === 'ward' && v.slot.role === 'chapter') ? 1.5 : 7), my + 11, 13); // the ward is tall: keep its shadow off the words beside it
         cam.left = cam.bottom = -reach; cam.right = cam.top = reach; cam.near = 1; cam.far = 40; cam.updateProjectionMatrix();
         renderer.setScissor(l, vh - b, r - l, b - t); renderer.setScissorTest(true);
         renderer.render(scene, camera);
@@ -164,7 +164,7 @@ export function createStage(canvas: HTMLCanvasElement, calm: boolean) {
   };
 }
 
-const floorOf = (name: Name) => ({ doorstep: -1.07, cricket: -0.56, water: -6.41, ice: -1.72, call: -0.56 })[name];
+const floorOf = (name: Name) => ({ doorstep: -1.07, cricket: -0.56, ward: -0.56, water: -6.41, call: -0.56 })[name];
 const backOut = (t: number) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 const bounce = (t: number) => (t < 0.55 ? (t / 0.55) ** 2 : 1 - 0.12 * Math.sin(((t - 0.55) / 0.45) * Math.PI) * (1 - (t - 0.55) / 0.9));
 

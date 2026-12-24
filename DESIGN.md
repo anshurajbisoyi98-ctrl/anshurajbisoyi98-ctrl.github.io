@@ -15,10 +15,10 @@ colors:
   water-ground: "#a4d8ee"
   water-soft: "#33414f"
   water-fill: "#0b63a8"
-  ice-ground: "#17356f"
-  ice-text: "#f7fbff"
-  ice-soft: "#c3d5f2"
-  ice-action: "#ff8a5c"
+  ward-ground: "#17356f"
+  ward-text: "#f7fbff"
+  ward-soft: "#c3d5f2"
+  ward-action: "#ff8a5c"
   call-ground: "#f79ab4"
   cricket-ground: "#c3e26a"
   cricket-soft: "#34470f"
@@ -89,7 +89,7 @@ components:
     height: 50px
     padding: 4px 24px
   button-on-world:
-    backgroundColor: "the world's action colour (marigold on doorstep, {colors.ice-action} on ice)"
+    backgroundColor: "the world's action colour (marigold on doorstep, {colors.ward-action} on ward)"
     textColor: "{colors.ink}"
     rounded: "{rounded.button}"
     height: 50px
@@ -110,7 +110,7 @@ components:
 
 ## Overview
 
-A portfolio that shows work instead of describing it. The first screen is the name on marigold with five small worlds standing under it: a house front with parcels and a delivery tempo (Doorstep ROAS), a cricket lane with the score chalked on the wall (Gullycast), a cut through farmland down to the water table (Jal-Sathi), sea ice with an icebreaker (Aurora) and a room with a ringing telephone (Hang Up). Every world is modelled in code with Three.js. Nothing is a stock render or a third-party model.
+A portfolio that shows work instead of describing it. The first screen is the name on marigold with five small worlds standing under it: a house front with parcels and a delivery tempo (Doorstep ROAS), a cricket lane with the score chalked on the wall (Gullycast), a hospital at night with two duty rooms above a token board (Triage Alert Line), a cut through farmland down to the water table (Jal-Sathi) and a room with a ringing telephone (Hang Up). Every world is modelled in code with Three.js. Nothing is a stock render or a third-party model.
 
 Each world then gets a sheet of its own colour with real text and one control that changes the model: a switch, a slider, a button. The open-source sheet lists merged pull requests in plain words. The page closes on marigold again, with contact details, a short fact list and the five worlds once more.
 
@@ -127,7 +127,7 @@ Each world then gets a sheet of its own colour with real text and one control th
 - **Doorstep green** (`{colors.doorstep-ground}`) with warm white text.
 - **Water blue** (`{colors.water-ground}`) with ink text.
 - **Cricket lime** (`{colors.cricket-ground}`) with ink text; the score is set in Shrikhand in ink, not marigold, which would vanish on lime.
-- **Ice navy** (`{colors.ice-ground}`) with white text and a coral action colour.
+- **Ward navy** (`{colors.ward-ground}`) with white text and a coral action colour.
 - **Call pink** (`{colors.call-ground}`) with ink text.
 - **Paper** (`{colors.paper}`): open source and more projects, where reading comes first.
 
@@ -155,7 +155,7 @@ Each world then gets a sheet of its own colour with real text and one control th
 ## Layout
 
 - Side padding `{spacing.side}`. World sheets: a two-column grid, model on one side and words on the other, alternating sides. Phones: model on top, words under it.
-- Desktop page stays well under 12,000px tall. At 1440×810 it is about 8,600px.
+- Desktop page stays well under 12,000px tall. At 1440×810 it is about 10,300px.
 - Reading sections (open source, more projects) use a left label column and a wide right column, not card grids.
 
 ## Scroll
@@ -177,7 +177,7 @@ Rules:
 These follow the animate skill in Motion's AI Kit (`npx motion-ai`), applied without adding the `motion` package, because CSS and one scroll listener already do the job:
 
 - Animate only `transform`, `scale` and `opacity` for movement. Colours may fade with a CSS `transition`.
-- Small controls take 150 to 200 ms with `--out`; nothing in the page UI runs longer than 300 ms. The worlds' own animations (parcels dropping, a ball bowled, ice breaking) can be longer, since they are the content.
+- Small controls take 150 to 200 ms with `--out`; nothing in the page UI runs longer than 300 ms. The worlds' own animations (parcels dropping, a ball bowled, a doctor coming down to the bed) can be longer, since they are the content.
 - Every animation shows a change: a pressed button, a new ROAS mode, a sheet being covered. None is decoration.
 - Per-frame code (the sheet scale, the renderer) uses plain `for` loops and allocates nothing it can avoid.
 - `prefers-reduced-motion: reduce` cuts transitions to nothing, stops the sheet scale and shows still worlds.

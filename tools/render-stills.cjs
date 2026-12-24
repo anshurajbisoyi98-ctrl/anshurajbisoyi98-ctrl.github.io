@@ -8,7 +8,7 @@ const convert = (from, to, opts) => execFileSync('python3', ['-c', `from PIL imp
 
 (async () => {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  for (const world of ['doorstep', 'cricket', 'water', 'ice', 'call']) {
+  for (const world of ['doorstep', 'cricket', 'ward', 'water', 'call']) {
     const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
     await page.goto(`${dev}/tools/stills.html?world=${world}`);
     await page.waitForSelector('body[data-ready]', { state: 'attached' });

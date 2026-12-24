@@ -42,8 +42,14 @@ function bowl() {
 }
 $('#bowl').addEventListener('click', bowl);
 
-let seed = 3;
-$('#break-ice').addEventListener('click', () => { set('ice', ++seed); });
+const rings = [['Say you can’t come', 'Token 57 is urgent. The first doctor’s phone is ringing.'], ['Say ten minutes', 'The next doctor’s phone is ringing now.'], ['Start again', 'The doctor is coming in ten minutes, and the board says so.']];
+let ring = 0;
+$('#duty').addEventListener('click', () => {
+  ring = (ring + 1) % 3;
+  $('#duty').textContent = rings[ring][0];
+  $('#duty-note').textContent = rings[ring][1];
+  set('ward', ring);
+});
 
 const steps = [['Pick up', 'It’s ringing. The number says it’s your bank.'], ['Hang up', '“Your account closes in ten minutes. Read me the code.”'], ['Let it ring again', 'Good. Now call the number on the back of your card.']];
 let step = 0;

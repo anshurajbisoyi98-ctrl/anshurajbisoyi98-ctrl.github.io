@@ -63,7 +63,7 @@ h1 { --w: calc(100vw - 2 * var(--side)); font-size: min(calc(var(--w) / 9.1), 25
 .w-doorstep { --ground: #0c5a4c; --text: #fffaf0; --soft: #cfe6dc; --act: var(--marigold); --on-act: var(--ink); }
 .w-cricket { --ground: #c3e26a; --soft: #34470f; }
 .w-water { --ground: #a4d8ee; --soft: #33414f; }
-.w-ice { --ground: #17356f; --text: #f7fbff; --soft: #c3d5f2; --act: #ff8a5c; --on-act: #2a1020; }
+.w-ward { --ground: #17356f; --text: #f7fbff; --soft: #c3d5f2; --act: #ff8a5c; --on-act: #2a1020; }
 .w-call { --ground: #f79ab4; --soft: #55182f; }
 .inner { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 72px); min-height: 100svh; padding: 48px var(--side); }
 .flip .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
@@ -83,7 +83,7 @@ h1 { --w: calc(100vw - 2 * var(--side)); font-size: min(calc(var(--w) / 9.1), 25
 .reading strong { font: 400 3.25rem/1.1 var(--show); color: var(--marigold); min-width: 2.75em; }
 .reading { min-height: 1.5em; font-weight: 550; }
 .w-cricket .reading strong { color: var(--ink); min-width: 3.1em; }
-.w-call .reading { font-size: 1.25rem; font-weight: 650; }
+.w-call .reading, .w-ward .reading { font-size: 1.25rem; font-weight: 650; }
 
 input[type='range'] { appearance: none; width: 100%; max-width: 420px; height: 44px; margin: 0; background: none; cursor: grab; }
 input[type='range']::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #0b63a8 var(--v, 72%), #fffdf9 0); box-shadow: inset 0 0 0 1.5px var(--ink); }
@@ -109,7 +109,6 @@ input[type='range']::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 .others li:nth-child(-n+2) { grid-column: span 3; }
 .others li:nth-child(-n+2) h3 { font-size: 2rem; }
 .others li:nth-child(-n+2) p:not(.made) { font-size: 1.25rem; }
-.others li:nth-child(n+6):nth-last-child(-n+2) { grid-column: span 3; }
 .others p { max-width: 34em; }
 .others .made { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 
@@ -148,7 +147,7 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: s
   .merged h3 { padding: 20px 0 0; }
   .merged a { grid-template-columns: minmax(0, 1fr) auto; margin: 0 -12px; }
   .merged span { grid-column: 1 / -1; grid-row: 2; }
-  .others, .others li, .others li:nth-child(-n+2), .others li:nth-child(n+6):nth-last-child(-n+2) { grid-template-columns: minmax(0, 1fr); grid-column: auto; }
+  .others, .others li, .others li:nth-child(-n+2) { grid-template-columns: minmax(0, 1fr); grid-column: auto; }
 }
 /* Upright phones and tablets: the world on top, the words under it */
 @media (max-width: 899px) and (orientation: portrait), (max-width: 599px) {
