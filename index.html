@@ -4,217 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anshu Raj Bisoyi: AI tools, web apps and 3D for the browser</title>
-<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. See Doorstep ROAS, Gullycast, Triage Alert Line, Jal-Sathi and Hang Up as small working worlds, and merged open-source work.">
+<meta name="description" content="Anshu Raj Bisoyi builds AI tools, full-stack web apps and 3D for the browser. Scroll through one night flight past Doorstep ROAS, Gullycast, Triage Alert Line, Aurora and merged open-source work.">
 <link rel="canonical" href="https://doorsteproas.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doorsteproas.dev/">
 <meta property="og:title" content="Anshu Raj Bisoyi">
-<meta property="og:description" content="AI tools, full-stack web apps and 3D for the browser, shown as small working worlds.">
+<meta property="og:description" content="AI tools, full-stack web apps and 3D for the browser, told as one night flight.">
 <meta property="og:image" content="https://doorsteproas.dev/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The name Anshu Raj Bisoyi on marigold yellow, above five miniature worlds: a house with parcels, a cricket lane, a hospital at night, a cut through the ground and a ringing telephone.">
+<meta property="og:image:alt" content="The name Anshu Raj Bisoyi beside a big grey cargo plane on a runway at sunset.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffbe2e">
+<meta name="theme-color" content="#1a2138">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');setTimeout(function(){var c=document.documentElement.classList;c.contains('gl')||c.remove('js')},6000)</script>
-<noscript><style>.control, #copy { display: none !important; }</style></noscript>
+<link rel="preload" href="/film/first.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- With scripts off or stuck, the page is a plain readable list; the flight only takes over once it can run. -->
+<script>document.documentElement.classList.add('live');setTimeout(function(){var c=document.documentElement.classList;c.contains('ready')||c.remove('live')},8000)</script>
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
-<canvas id="stage" aria-hidden="true"></canvas>
-
+<div id="world" aria-hidden="true"></div>
+<header><a class="name" href="#start">Anshu Raj Bisoyi</a><nav aria-label="Shortcuts"><a href="#work">All projects</a><a class="b w" href="#contact">Contact</a></nav></header>
+<nav class="map" aria-label="Stops"><a href="#start">Start</a><a href="#doorstep">Doorstep ROAS</a><a href="#gullycast">Gullycast</a><a href="#triage">Triage</a><a href="#aurora">Aurora</a><a href="#opensource">Open source</a><a href="#work">More work</a><a href="#contact">Contact</a></nav>
 <main>
-<div class="stack">
-<section class="hero" id="top" aria-labelledby="name">
-  <header class="top">
-    <a href="https://app.doorsteproas.dev">Doorstep ROAS app</a>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav>
-  </header>
-  <h1 id="name">Anshu <span>Raj Bisoyi</span></h1>
-  <nav class="line-up" aria-label="Featured projects">
-    <a href="#work"><span class="slot" data-world="doorstep" data-role="hero"><img src="/worlds/doorstep.webp" alt="" width="900" height="900"></span><b>Doorstep ROAS</b></a>
-    <a href="#gullycast"><span class="slot" data-world="cricket" data-role="hero"><img src="/worlds/cricket.webp" alt="" width="900" height="900"></span><b>Gullycast</b></a>
-    <a href="#triage"><span class="slot" data-world="ward" data-role="hero"><img src="/worlds/ward.webp" alt="" width="900" height="900"></span><b>Triage Alert Line</b></a>
-    <a href="#jal-sathi"><span class="slot" data-world="water" data-role="hero"><img src="/worlds/water.webp" alt="" width="900" height="900"></span><b>Jal-Sathi</b></a>
-    <a href="#hang-up"><span class="slot" data-world="call" data-role="hero"><img src="/worlds/call.webp" alt="" width="900" height="900"></span><b>Hang Up</b></a>
-  </nav>
-  <div class="intro">
-    <p>I build AI tools, full-stack web apps and 3D for the browser.</p>
-    <p class="acts"><a class="button" href="https://app.doorsteproas.dev">Open Doorstep ROAS</a> <a class="text" href="#open-source">See merged open-source work</a></p>
-  </div>
-</section>
-
-<section class="world w-doorstep" id="work" aria-labelledby="h-doorstep">
-  <div class="inner">
-    <div class="slot" data-world="doorstep" data-role="chapter"><img src="/worlds/doorstep.webp" alt="A miniature Indian house front with marigolds over the door, parcels stacked on both sides and a delivery tempo waiting." width="900" height="900"></div>
-    <div class="say">
-      <h2 id="h-doorstep">Doorstep ROAS</h2>
-      <p class="lead">Meta counts a cash-on-delivery order as a sale, even when the parcel comes back.</p>
-      <p>This takes the returns off, then writes a weekly memo for Indian brands: how much ad budget to move now, and what should wait. The AI only reads the client’s note. Plain code does the maths.</p>
-      <div class="control">
-        <div class="switch" role="group" aria-label="Which orders count">
-          <button type="button" data-roas="0" aria-pressed="true">What Meta counts</button>
-          <button type="button" data-roas="1" aria-pressed="false">What stays sold</button>
-        </div>
-        <p class="reading" aria-live="polite"><strong id="roas-figure">3.10x</strong> <span><span id="roas-note">with every order counted as a sale</span>.<br>Return on ad spend, one ad set, sample data.</span></p>
-      </div>
-      <p class="acts"><a class="button" href="https://app.doorsteproas.dev">Open the app</a> <a class="text" href="https://doorstep-roas.netlify.app" aria-label="Doorstep ROAS website">Website</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/newproject" aria-label="Code for Doorstep ROAS">Code</a></p>
-      <p class="made">Python, Flask, PostgreSQL, LLM APIs, Three.js</p>
-    </div>
-  </div>
-</section>
-
-<section class="world flip w-cricket" id="gullycast" aria-labelledby="h-cricket">
-  <div class="inner">
-    <div class="slot" data-world="cricket" data-role="chapter"><img src="/worlds/cricket.webp" alt="A lane between two painted houses with a cricket pitch chalked on it, stumps, a bat, a red crate and the score written on a slate on the wall." width="900" height="900"></div>
-    <div class="say">
-      <h2 id="h-cricket">Gullycast</h2>
-      <p class="lead">Every ball reaches every fan the moment it is bowled.</p>
-      <p>A live cricket match centre with fan rooms, predictions and the win chance after every ball. If your network drops, the balls you missed come back in order. Two servers share the match through Redis, and if the one bowling stops, the other takes over. The AI commentary may only use what happened on the ball.</p>
-      <div class="control">
-        <p class="reading" aria-live="polite"><strong id="ball-score">38/1</strong> <span><span id="ball-note">after 5 overs</span>.<br>Gully XI, a sample match.</span></p>
-        <button class="button" type="button" id="bowl">Bowl the next ball</button>
-      </div>
-      <p class="acts"><a class="text" href="https://gullycast.doorsteproas.dev">Watch the live match</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/gullycast" aria-label="Code for Gullycast">Code</a></p>
-      <p class="made">TypeScript, React, Fastify, WebSockets, PostgreSQL, Redis, LLM APIs</p>
-    </div>
-  </div>
-</section>
-
-<section class="world w-ward" id="triage" aria-labelledby="h-ward">
-  <div class="inner">
-    <div class="slot" data-world="ward" data-role="chapter"><img src="/worlds/ward.webp" alt="A small hospital at night: a patient in bed beside a token board, and two duty rooms above where a red telephone rings on a doctor’s desk." width="900" height="900"></div>
-    <div class="say">
-      <h2 id="h-ward">Triage Alert Line</h2>
-      <p class="lead">Rings the doctor on duty when an urgent patient is waiting.</p>
-      <p>It asks one thing: are you coming, and in how many minutes? If the doctor can’t come or doesn’t pick up, it moves on to the next person. The AI only listens for the answer. Fixed rules decide who is urgent and who gets called, and the keypad works even when the AI doesn’t.</p>
-      <div class="control">
-        <p class="reading" id="duty-note" aria-live="polite">Token 57 is urgent. The first doctor’s phone is ringing.</p>
-        <button class="button" type="button" id="duty">Say you can’t come</button>
-      </div>
-      <p class="acts"><a class="text" href="https://github.com/anshurajbisoyi98-ctrl/triage-alert-line#readme">Get the practice line’s number</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/triage-alert-line" aria-label="Code for Triage Alert Line">Code</a></p>
-      <p class="made">TypeScript, Express, Twilio Conversation Relay, Groq. A draft on made-up data, not for clinical use.</p>
-    </div>
-  </div>
-</section>
-
-<section class="world flip w-water" id="jal-sathi" aria-labelledby="h-water">
-  <div class="inner">
-    <div class="slot" data-world="water" data-role="chapter"><img src="/worlds/water.webp" alt="A block of farmland cut open to show layers of soil, a well, a hand pump and the water table below." width="900" height="900"></div>
-    <div class="say">
-      <h2 id="h-water">Jal-Sathi</h2>
-      <p class="lead">Groundwater is easy to overuse when nobody can see it.</p>
-      <p>Ask by voice or text on WhatsApp, in Hindi or English, whether a borewell is a safe idea where you live. Jal-Sathi answers from the records of more than 4,000 government monitoring wells. On the web it also shows the aquifer in 3D.</p>
-      <div class="control">
-        <label for="level">Water table</label>
-        <input id="level" type="range" min="0" max="100" value="72">
-        <p class="reading" id="level-note" aria-live="polite">The hand pump and the well both have water.</p>
-      </div>
-      <p class="made">Python, FastAPI, Gemini, SQLite, Twilio, Three.js. I led Team QubitX, which built it for Smart India Hackathon 2026.</p>
-    </div>
-  </div>
-</section>
-
-<section class="world w-call" id="hang-up" aria-labelledby="h-call">
-  <div class="inner">
-    <div class="slot" data-world="call" data-role="chapter"><img src="/worlds/call.webp" alt="A small teal room at night with a large red telephone ringing on a table." width="900" height="900"></div>
-    <div class="say">
-      <h2 id="h-call">Hang Up</h2>
-      <p class="lead">Practise the scam call before the real one comes.</p>
-      <p>You answer, feel the pressure, and hang up when you’re ready. Then you get the call back as a transcript with every trick marked. In English and Hindi.</p>
-      <div class="control">
-        <p class="reading" id="phone-note" aria-live="polite">It’s ringing. The number says it’s your bank.</p>
-        <button class="button" type="button" id="phone">Pick up</button>
-      </div>
-      <p class="acts"><a class="text" href="https://hang-up.amplify.app">Take a practice call</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/hang-up" aria-label="Code for Hang Up">Code</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="plain" id="open-source" aria-labelledby="h-oss">
-  <div class="head">
-    <h2 id="h-oss">68 pull requests merged into 32 open&#8209;source projects</h2>
-    <p>Counted on 24 December 2026, leaving out my own repositories. <a class="text" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aanshurajbisoyi98-ctrl+-user%3Aanshurajbisoyi98-ctrl&amp;type=pullrequests">Check the full list on GitHub</a></p>
-  </div>
-  <div class="merged">
-    <h3>Maths and science</h3>
-    <ul>
-      <li><a href="https://github.com/sympy/sympy/pull/31440"><b>SymPy</b><span>Moments of the Zeta distribution that diverge now return infinity.</span><i>#31440</i></a></li>
-      <li><a href="https://github.com/qutip/qutip/pull/3155"><b>QuTiP</b><span>A bad <code>output_type</code> in <code>Qobj.eigenstates</code> raises a clear error.</span><i>#3155</i></a></li>
-      <li><a href="https://github.com/stdlib-js/stdlib/pull/16894"><b>stdlib</b><span>The chi distribution’s CDF factory returns <code>NaN</code> for an invalid <code>k</code>. One of eleven merged there.</span><i>#16894</i></a></li>
-      <li><a href="https://github.com/pydata/xarray/pull/11663"><b>xarray</b><span>Zarr fill-value masking options work when reading a DataTree.</span><i>#11663</i></a></li>
-    </ul>
-    <h3>Data and infrastructure</h3>
-    <ul>
-      <li><a href="https://github.com/apache/iceberg-go/pull/2729"><b>Apache Iceberg Go</b><span>Partitions are inferred from footer bounds instead of being written as null.</span><i>#2729</i></a></li>
-      <li><a href="https://github.com/jaegertracing/jaeger/pull/9795"><b>Jaeger</b><span>Sampling keeps its last strategies, and keeps retrying, when the server returns a 503.</span><i>#9795</i></a></li>
-      <li><a href="https://github.com/open-telemetry/opentelemetry-js/pull/7163"><b>OpenTelemetry JS</b><span>Logger config says <code>enabled</code> in place of <code>disabled</code>.</span><i>#7163</i></a></li>
-      <li><a href="https://github.com/apache/magpie/pull/2572"><b>Apache Magpie</b><span>Skill evals run on Windows clones where symlinks become text files.</span><i>#2572</i></a></li>
-      <li><a href="https://github.com/holoviz/lumen/pull/2454"><b>Lumen</b><span>Clicking a chart with a slider reads the step that’s on screen.</span><i>#2454</i></a></li>
-      <li><a href="https://github.com/OWASP/OWASP-Hunting/pull/148"><b>OWASP Hunting</b><span>One brief GitHub API error no longer fails the duplicate check.</span><i>#148</i></a></li>
-    </ul>
-    <h3>Security</h3>
-    <ul>
-      <li><a href="https://github.com/foss42/apidash/pull/1847"><b>API Dash</b><span>OAuth2 access tokens no longer end up in the debug log.</span><i>#1847</i></a></li>
-      <li><a href="https://github.com/Open-Source-Kigali/osk-backend/pull/357"><b>OSK</b><span>The public stats endpoint now has a rate limit.</span><i>#357</i></a></li>
-    </ul>
-    <h3>Apps people use</h3>
-    <ul>
-      <li><a href="https://github.com/Catrobat/Catroweb/pull/8541"><b>Catroweb</b><span>A double click no longer sends the same request twice. One of seven merged there.</span><i>#8541</i></a></li>
-      <li><a href="https://github.com/sugarlabs/musicblocks/pull/10889"><b>Music Blocks</b><span>Search handles boxes named with a number. One of five merged there.</span><i>#10889</i></a></li>
-      <li><a href="https://github.com/fossasia/eventyay/pull/7949"><b>eventyay</b><span>Organisers can limit how many proposals each speaker sends.</span><i>#7949</i></a></li>
-      <li><a href="https://github.com/ruxailab/RUXAILAB/pull/2771"><b>RUXAILAB</b><span>Long step titles stay on screen long enough to read.</span><i>#2771</i></a></li>
-      <li><a href="https://github.com/c2siorg/imagelab/pull/636"><b>ImageLab</b><span>Opening a share link keeps your saved workspace. One of nine merged there.</span><i>#636</i></a></li>
-      <li><a href="https://github.com/AOSSIE-Org/Rein/pull/544"><b>Rein</b><span>The trackpad applies your saved sensitivity and scroll direction on connect.</span><i>#544</i></a></li>
-    </ul>
-  </div>
-</section>
-
+<section class="stop" id="start"><div class="slip hero"><h1>Anshu Raj<br>Bisoyi</h1>
+<p class="big">I build AI tools, full-stack web apps and 3D for the browser.</p>
+<p class="acts"><a class="b" href="https://app.doorsteproas.dev">Open Doorstep ROAS</a><a class="b w" href="#work">All projects</a></p>
+<p class="go">Scroll to take off.</p>
 </div>
-
-<section class="plain more" aria-labelledby="h-more">
-  <h2 id="h-more">More projects</h2>
-  <ul class="others">
-    <li><h3>Campaign budget agent</h3><p>Finished 386th of 4,459, the top 9%, at HackerRank Orchestrate, a 24-hour hackathon. It tells a marketing agency where to spend each client’s remaining budget. Models read the briefs and the ads. Plain code handles dates, caps and money, and checks every figure the models write.</p><p class="made">Python, Gemini, vision models <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/orchestrate" aria-label="Code for the campaign budget agent">Code</a></p></li>
-    <li><h3>MargMitra</h3><p>A prototype that helps women choose a safer route, using crime data mapped onto a grid of small hexagons. Semifinalist at AWS AI for Bharat and first place at the Scrap to Scale Ideathon.</p><p class="made">AWS Lambda, Bedrock, DynamoDB, H3</p></li>
-    <li><h3>Aurora</h3><p>Forecasts Antarctic sea ice and plans a ship’s route through it, where thick ice costs more than a detour.</p><p class="made">React, geospatial visualisation, routing algorithms</p></li>
-    <li><h3>Prison Life: Blackwater</h3><p>A top-down prison game for macOS. Guards see only where they face, the days run on a clock, and you dig out in short holds while no one is looking.</p><p class="made">C++20, raylib <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/hardtime" aria-label="Code for Prison Life: Blackwater">Code</a></p></li>
-    <li><h3>HeatMitra</h3><p>Warns outdoor workers of heat stress hours ahead, checks in during the shift, and calls for help if someone stops answering.</p><p class="made">Node.js <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/heatmitra" aria-label="Code for HeatMitra">Code</a></p></li>
-    <li><h3>CarePoint</h3><p>Clinic appointments with fixed slots that can’t be booked twice, visit notes, and a desk view for the receptionist.</p><p class="made">React, Express, MongoDB <a class="text" href="https://21octsubmisiion.vercel.app">Open CarePoint</a> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl/21octsubmisiion" aria-label="Code for CarePoint">Code</a></p></li>
-    <li><h3>ResolveOps AI</h3><p>Sorts fintech incidents by searching past records two ways before suggesting a cause.</p><p class="made">Hybrid RAG, Redis, MongoDB</p></li>
-    <li><h3>Attendance tracker</h3><p>Marks who is in the room from the Bluetooth signal of their phone.</p><p class="made">Bluetooth Low Energy, Firebase</p></li>
-  </ul>
 </section>
-
-<section class="contact" id="contact" aria-labelledby="h-contact">
-  <h2 id="h-contact">Open to internships and collaborations</h2>
-  <div class="reach">
-    <p class="mail"><a id="email" href="mailto:anshurajbisoyi98@gmail.com">anshurajbisoyi98@gmail.com</a></p>
-    <p class="acts"><button class="button" type="button" id="copy">Copy email</button> <a class="text" href="https://github.com/anshurajbisoyi98-ctrl" rel="me">GitHub</a> <a class="text" href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371" rel="me">LinkedIn</a> <a class="text" href="https://leetcode.com/u/leetcode_joe/" rel="me">LeetCode</a> <span id="copied" role="status"></span></p>
-  </div>
-  <dl class="facts">
-    <div><dt>Based in</dt><dd>Ghaziabad, India</dd></div>
-    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, C, SQL</dd></div>
-    <div><dt>Built with</dt><dd>React, Next.js, Node.js, Express, Fastify, Flask, FastAPI, PostgreSQL, MongoDB, Redis, Three.js, AWS, Twilio</dd></div>
-    <div><dt>Tested with</dt><dd>pytest, Vitest, Mocha, Playwright, GitHub Actions</dd></div>
-    <div><dt>Open source</dt><dd>68 merged pull requests in 32 projects, counted on 24 December 2026</dd></div>
-    <div><dt>Hackathons</dt><dd>Top 9% at HackerRank Orchestrate 2026. First place at the Scrap to Scale Ideathon and semifinalist at AWS AI for Bharat, both with MargMitra. Third place at the Hi-Tech Intercollege Hackathon 2025. Led Team QubitX for Smart India Hackathon 2026.</dd></div>
-    <div><dt>Leadership</dt><dd>President of the Malhar Cultural Club, 2025 to 2026, with events for more than 100 people. NCC A and B certificates</dd></div>
-    <div><dt>Education</dt><dd>B.Tech in computer science (AI and ML), 2025 to 2029, Hi-Tech Institute of Engineering &amp; Technology (Mirai School of Technology)</dd></div>
-  </dl>
-  <nav class="line-up" aria-label="Back to a project">
-    <a href="#work"><span class="slot" data-world="doorstep" data-role="close"><img src="/worlds/doorstep.webp" alt="" width="900" height="900" loading="lazy"></span><b>Doorstep ROAS</b></a>
-    <a href="#gullycast"><span class="slot" data-world="cricket" data-role="close"><img src="/worlds/cricket.webp" alt="" width="900" height="900" loading="lazy"></span><b>Gullycast</b></a>
-    <a href="#triage"><span class="slot" data-world="ward" data-role="close"><img src="/worlds/ward.webp" alt="" width="900" height="900" loading="lazy"></span><b>Triage Alert Line</b></a>
-    <a href="#jal-sathi"><span class="slot" data-world="water" data-role="close"><img src="/worlds/water.webp" alt="" width="900" height="900" loading="lazy"></span><b>Jal-Sathi</b></a>
-    <a href="#hang-up"><span class="slot" data-world="call" data-role="close"><img src="/worlds/call.webp" alt="" width="900" height="900" loading="lazy"></span><b>Hang Up</b></a>
-  </nav>
-  <footer><span>© 2026 Anshu Raj Bisoyi</span> <span>Every world here is modelled in code with Three.js. Type: Shrikhand and Anek Latin, SIL Open Font License.</span></footer>
+<section class="stop" id="doorstep"><div class="slip"><p class="tale">The instruments say you’re higher than you are.</p>
+<h2>Doorstep ROAS</h2>
+<p>Meta counts a cash-on-delivery order as a sale even when the parcel comes back. I built a weekly budget memo for Indian brands that takes the returns off, then says how much ad budget to move and how much should wait.</p>
+<div class="live"><b id="roas">1.86x</b><span><strong id="roasl">Likely, after returns</strong>Invented sample brand. Its limit is 2.00x, so the money waits.</span></div>
+<p class="acts"><a class="b" href="https://app.doorsteproas.dev">Open the app</a><a class="b w" href="https://github.com/anshurajbisoyi98-ctrl/newproject">Code</a></p>
+</div>
 </section>
-</main>
-</body>
+<section class="stop" id="gullycast"><div class="slip"><p class="tale">A full stadium slides past under the wing.</p>
+<h2>Gullycast</h2>
+<p>A live cricket match centre. If your connection drops, the balls you missed come back in order. If one server dies, the other takes over.</p>
+<div class="live balls"><strong id="link">Nothing missed</strong><span aria-hidden="true"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i class="on">5</i><i class="on">6</i></span></div>
+<p class="acts"><a class="b" href="https://gullycast.doorsteproas.dev">Open Gullycast</a></p>
+</div>
+</section>
+<section class="stop" id="triage"><div class="slip"><p class="tale">Two towers. If the first can’t answer, the second one does.</p>
+<h2>Triage Alert Line</h2>
+<p>When a patient is marked urgent, it phones the duty doctor in English or Hindi. If nobody answers, it tries the next one.</p>
+<div class="live"><strong id="call">The next doctor picks up</strong></div>
+<p class="small">A draft on made-up data, not for clinical use.</p>
+</div>
+</section>
+<section class="stop" id="aurora"><div class="slip"><p class="tale">Far south, a ship finds its way through the ice.</p>
+<h2>Aurora</h2>
+<p>It forecasts Antarctic sea ice, then plans a ship’s route through it. Built in React.</p>
+<p class="small">This scene is an illustration, not forecast data.</p>
+</div>
+</section>
+<section class="stop" id="opensource"><div class="slip"><p class="tale">These lights bring you down.</p>
+<h2><span id="count">68</span> pull requests merged</h2>
+<p>One light for each, one row for each of 32 projects. They include stdlib, SymPy, xarray, Apache Iceberg Go, Jaeger, QuTiP and OpenTelemetry JS.</p>
+<p class="small">Counted on 24 December 2026, without my own repositories.</p>
+<p class="acts"><a class="b" href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Aanshurajbisoyi98-ctrl+-user%3Aanshurajbisoyi98-ctrl">See them on GitHub</a></p>
+</div>
+</section>
+<section class="stop" id="work"><div class="slip"><p class="tale">On the ground, there are six hangars to look into.</p>
+<h2>More work</h2>
+<dl><dt>Jal-Sathi</dt><dd>Groundwater answers over WhatsApp, by voice or text, in Hindi and English.</dd><dt>Campaign budget agent</dt><dd>386th of 4,459 at HackerRank Orchestrate 2026.</dd><dt><a href="https://hang-up.amplify.app">Hang Up</a></dt><dd>Practise a scam call before the real one comes.</dd><dt>HeatMitra</dt><dd>Heat-stress warnings for outdoor workers. Not clinically validated.</dd><dt>Prison Life: Blackwater</dt><dd>A game in C++ and raylib.</dd><dt><a href="https://github.com/anshurajbisoyi98-ctrl/genaiexam14dec">Arthashastra and Gita Explorer</a></dt><dd>Answers from both books with the page number, or says it isn’t there.</dd></dl>
+</div>
+</section>
+<section class="stop" id="contact"><div class="slip"><p class="tale">You’ve landed, and the door is open.</p>
+<h2>Let’s build something</h2>
+<p>I’m studying computer science (AI and ML) in Ghaziabad, India, and I’m open to internships and collaborations.</p>
+<p class="acts"><a class="b" href="mailto:anshurajbisoyi98@gmail.com">anshurajbisoyi98@gmail.com</a><a class="b w" href="https://github.com/anshurajbisoyi98-ctrl">GitHub</a><a class="b w" href="https://linkedin.com/in/anshu-raj-bisoyi-11618a371">LinkedIn</a><a class="b w" href="https://leetcode.com/u/leetcode_joe/">LeetCode</a></p>
+</div>
+</section>
+</main></body>
 </html>
+

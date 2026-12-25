@@ -1,0 +1,13 @@
+HZ=(5200,(.52,.36,.29),.55)
+sky('industrial_sunset_02_puresky',.8,az=128,sun=6,elev=5,col=(1,.5,.24))
+runway(wet=.45,L0=-1300);grass(-.05,dark=1.1)
+E=[(s*24.5,y,.35) for s in(-1,1) for y in range(-1260,2600,60)];dots('edge',E,.11,(1,.82,.55),90)
+dots('cl',[(0,y,.05) for y in range(-1260,2600,30)],.08,(1,.9,.7),45)
+trees([(R(-900,900),R(1150,1900)) for _ in range(1500) ]+[(R(40,420),R(520,760)) for _ in range(150)]+[(R(-330,-70),R(520,700)) for _ in range(120)],8,19);b=Boxes()
+for i in range(18):b.add((R(-420,-120),R(800,1000),R(6,9)),(R(40,90),R(20,40),R(12,20)))
+b.out('term',flat('t',(.09,.09,.1),em=(1,.62,.3),es=.07));dots('tl',[(R(-420,-140),R(850,1500),R(6,22)) for _ in range(90)],.4,(1,.66,.32),60)
+p=c17.build(gear=True)
+def shot(t):
+    y=30-620*t**1.75;up=ss(.5,1.05,t);z=4.75+62*up**1.5;fly(p,(0,y,z),180,11*ss(.44,.62,t),0)
+    cy=y-72+100*ss(.62,1,t)-14*ss(.05,.5,t);look((-23+5*t,cy,2.1+1.2*t),(5-4*t,y-10,6.6+(z-4.75)*.93),30-5*ss(.6,1,t))
+render(shot)
