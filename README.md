@@ -11,6 +11,7 @@ The link to the deployed Doorstep ROAS app, https://app.doorsteproas.dev, sits a
 - Vite and TypeScript, with no runtime dependencies. All text is ordinary HTML in `index.html`.
 - The pictures are a film rendered in Blender, one shot per place, in `public/film/`. Scrolling sets the moment of the film (`src/main.ts`), through a damped spring so separate wheel clicks become one glide.
 - `src/film.ts` loads the frames, coarse ones first, and shows them. Each gap between two frames comes with a small map of how the picture moves, and a WebGL shader uses it to draw the exact moment between them, with motion blur at speed. Where WebGL is missing or slow, it shows the nearest frame.
+- When scrolling stops, the plane settles on a moment that also has a full-HD picture in `public/film/hd/`, loaded only then. Data-saver visits keep to the film frames.
 - `src/cloud.ts` draws the clouds that hide every change of place.
 - On a phone the crop follows the plane. With reduced motion turned on, each place is one still picture. Without JavaScript the page is a plain readable list.
 

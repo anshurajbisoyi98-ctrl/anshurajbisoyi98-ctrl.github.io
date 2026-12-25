@@ -91,11 +91,11 @@ function find(k: number, t: number) {
   return lo;
 }
 /** Where the plane comes to rest after stopping at moment t: a little further on while there's room, on a moment that has a sharp picture. */
-export function restAt(k: number, t: number, ahead: boolean) {
-  const a = S[k].hd.map((m) => m / 58), next = ahead ? a.find((m) => m > t + .03) : undefined;
+export function restAt(k: number, t: number) {
+  const a = S[k].hd.map((m) => m / 58), next = a.find((m) => m > t + .03);
   if (next !== undefined) return next;
   const near = a.reduce((b, m) => (Math.abs(m - t) < Math.abs(b - t) ? m : b), 9);
-  if (Math.abs(near - t) < .05) return near;
+  if (Math.abs(near - t) < .07) return near;
   const f = S[k].t, n = find(k, t);
   return n < f.length - 1 && f[n + 1] - t < t - f[n] ? f[n + 1] : f[n];
 }

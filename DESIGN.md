@@ -41,7 +41,7 @@ typography:
 ## Scroll
 
 - Scrolling is native. Nothing locks, snaps or takes over the wheel.
-- Scroll position is film time. The film follows through a damped spring, leans slightly at speed, and drifts on a little when scrolling stops, coming to rest on a real frame.
+- Scroll position is film time. The film follows through a damped spring, leans slightly at speed, and drifts on a little when scrolling stops, coming to rest on a moment that has a sharp full-HD picture.
 - A card arrives after the cloud clears, builds line by line, holds while it can be read, and leaves before the next cloud.
 - Links to a place land in the middle of it, where its card is complete.
 - With reduced motion, each place is one still picture and cards don't move.
