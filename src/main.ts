@@ -1,137 +1,147 @@
 import './style.css';
-import type { Name } from './stage';
-import { score } from './over';
+import { S, clamp, feed, pace, picture, restAt, seek, settled, sharp, start, trim } from './film.ts';
+import { cloud, ss } from './cloud.ts';
 
-const root = document.documentElement;
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
+declare global { interface Window { rideAt?: number } }
 
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+const root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { alpha: false });
 
-// Each control sets the words straight away; the 3D follows if it is running
-let set: (name: Name, value: number) => void = () => {};
+if (ctx) fly(ctx); else root.classList.remove('live');
 
-const roas = document.querySelectorAll<HTMLButtonElement>('[data-roas]');
-let touched = false;
-function showRoas(v: number) {
-  roas.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.roas) === v)));
-  $('#roas-figure').textContent = v ? '1.86x' : '3.10x';
-  $('#roas-note').textContent = v ? 'likely, once the returns come off' : 'with every order counted as a sale';
-  set('doorstep', v);
-}
-roas.forEach((b) => b.addEventListener('click', () => { touched = true; showRoas(Number(b.dataset.roas)); }));
+function fly(x: CanvasRenderingContext2D) {
+  root.classList.add('live');
+  $('#world').append(cv);
+  const stops = all('.stop'), cards = all('.slip'), dots = all('.map a'), N = stops.length;
+  const balls = all('.balls i'), CUT = .15, OVER = still ? 1.002 : 1.045;
+  let tops: number[] = [], W = 0, H = 0, cur = 0, vel = 0, last = 0, first = true, drift = 0, quiet = 0, dirty = true, trimmed = false, key = '', lastHd: HTMLImageElement | null = null;
+  let px = 0, py = 0, sx = 0, sy = 0, lean = 0, push = 0, clear = 0;
 
-const level = $<HTMLInputElement>('#level');
-function showLevel() {
-  const v = Number(level.value) / 100;
-  const text = v > 0.58 ? 'The hand pump and the well both have water.' : v > 0.22 ? 'The hand pump has run dry. The well still reaches water.' : 'The pump is dry, the well is nearly empty and the crop is failing.';
-  if ($('#level-note').textContent !== text) $('#level-note').textContent = text;
-  level.setAttribute('aria-valuetext', text);
-  level.style.setProperty('--v', `${level.value}%`);
-  set('water', v);
-}
-level.addEventListener('input', showLevel);
-showLevel();
+  function measure() {
+    const r = $('#world').getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5), w = r.width * d | 0, h = r.height * d | 0;
+    if (w !== W) first = true;
+    if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; }
+    tops = stops.map((s) => s.offsetTop);
+    tops.push(root.scrollHeight - innerHeight);
+    dirty = true;
+  }
+  /** Scroll position as flight time: 2.5 is halfway through the third place. */
+  function time() {
+    for (let i = N - 1; i >= 0; i--) if (scrollY >= tops[i]) return Math.min(N - .001, i + clamp((scrollY - tops[i]) / Math.max(1, tops[i + 1] - tops[i])));
+    return 0;
+  }
 
-const said: Record<number, string> = { 0: 'no run', 1: 'one run', 2: 'two runs', 4: 'four', 6: 'six, over the wall', 7: 'out, bowled' };
-let bowled = 0;
-function bowl() {
-  const s = score(++bowled), overs = s.overs.endsWith('.0') ? s.overs.slice(0, -2) : s.overs;
-  $('#ball-score').textContent = `${s.runs}/${s.wickets}`;
-  $('#ball-note').textContent = `after ${overs} overs: ${said[s.last]}`;
-  set('cricket', bowled);
-}
-$('#bowl').addEventListener('click', bowl);
-
-let seed = 3;
-$('#break-ice').addEventListener('click', () => { set('ice', ++seed); });
-
-const steps = [['Pick up', 'It’s ringing. The number says it’s your bank.'], ['Hang up', '“Your account closes in ten minutes. Read me the code.”'], ['Let it ring again', 'Good. Now call the number on the back of your card.']];
-let step = 0;
-$('#phone').addEventListener('click', () => {
-  step = (step + 1) % 3;
-  $('#phone').textContent = steps[step][0];
-  $('#phone-note').textContent = steps[step][1];
-  set('call', step);
-});
-
-$('#copy').addEventListener('click', async () => {
-  const say = $('#copied');
-  try { await navigator.clipboard.writeText('anshurajbisoyi98@gmail.com'); say.textContent = 'Copied'; }
-  catch { getSelection()?.selectAllChildren($('#email')); say.textContent = 'Selected. Press Ctrl or Cmd and C.'; }
-  setTimeout(() => { say.textContent = ''; }, 2400);
-});
-
-// Sheets: each section in .stack stays put once its end is in view while the next slides over it. The one being
-// covered sinks back a little. Scroll stays native; this only sets where each sheet stops.
-const sheets = [...document.querySelectorAll<HTMLElement>('.stack > section')];
-const pinSheets = () => sheets.forEach((s) => s.style.setProperty('--pin', `${Math.min(0, Math.round(innerHeight - s.offsetHeight))}px`));
-root.classList.add('stacking');
-pinSheets();
-addEventListener('resize', pinSheets);
-new ResizeObserver(pinSheets).observe($('main'));
-// Where sheet i starts in the page, as if nothing were stuck
-const stack = $('.stack');
-const startOf = (i: number) => {
-  let y = stack.getBoundingClientRect().top + scrollY;
-  for (let j = 0; j < i; j++) y += sheets[j].offsetHeight + parseFloat(getComputedStyle(sheets[j + 1]).marginTop);
-  return y;
-};
-const go = (top: number) => scrollTo({ top, behavior: calm ? 'instant' : 'smooth' });
-// In-page links to a sheet: once sheets are stuck, the browser would look for them in the wrong place
-document.addEventListener('click', (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]'), i = a ? sheets.findIndex((s) => s.id === a.hash.slice(1)) : -1;
-  if (i < 0) return;
-  e.preventDefault();
-  history.pushState(null, '', a!.hash);
-  go(startOf(i));
-  sheets[i].tabIndex = -1; sheets[i].focus({ preventScroll: true });
-});
-// Keyboard focus on something under a later sheet: the browser thinks it is in view, so bring its sheet back out.
-// Checked once any scrolling the browser started for the focus has stopped (three frames without movement).
-let focusCheck = 0;
-document.addEventListener('focusin', (e) => {
-  const el = e.target as HTMLElement, i = sheets.findIndex((s) => s !== el && s.contains(el)), id = ++focusCheck;
-  if (i < 0) return;
-  let y = scrollY, still = 0;
-  const check = () => {
-    if (id !== focusCheck || document.activeElement !== el) return;
-    still = scrollY === y ? still + 1 : 0; y = scrollY;
-    if (still < 3) { requestAnimationFrame(check); return; }
-    const r = el.getBoundingClientRect(), at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    if (r.top >= 0 && r.bottom <= innerHeight && at && (el.contains(at) || at.contains(el))) return;
-    let o = 0;
-    for (let n: HTMLElement | null = el; n && n !== sheets[i]; n = n.offsetParent as HTMLElement | null) o += n.offsetTop;
-    go(startOf(i) + Math.min(o - 24, -(parseFloat(sheets[i].style.getPropertyValue('--pin')) || 0)));
-  };
-  requestAnimationFrame(check);
-});
-if (!calm) {
-  let tick = 0;
-  const recede = () => {
-    tick = 0;
-    for (let i = 0; i < sheets.length - 1; i++) {
-      const p = Math.min(1, Math.max(0, 1 - sheets[i + 1].getBoundingClientRect().top / innerHeight));
-      sheets[i].style.scale = p > 0 ? `${1 - 0.05 * p}` : '';
+  function paint(k: number, t: number, hd: HTMLImageElement | null) {
+    const s = S[k], im = hd && clear >= 1 ? hd : picture(k, t) ?? hd;
+    x.globalAlpha = 1;
+    if (!im) { x.fillStyle = s.c[1]; x.fillRect(0, 0, W, H); return; }
+    const q = Math.max(W / im.width, H / im.height) * (OVER + push), w = im.width * q, h = im.height * q;
+    // on a phone the crop follows the plane, and the hangar picture moves up to clear its long card
+    const up = W < H * 1.05 && s.f === 'hang' ? H * .2 : 0;
+    if (up) { x.fillStyle = '#141a2b'; x.fillRect(0, 0, W, H); }
+    const a = clamp(still ? s.rest : t) * (s.x.length - 1), b = Math.floor(a), fx = s.x[b] + ((s.x[b + 1] ?? s.x[b]) - s.x[b]) * (a - b);
+    const mx = W * .01, my = H * .01;
+    x.save();
+    if (lean) { x.translate(W / 2, H / 2); x.rotate(lean); x.translate(-W / 2, -H / 2); }
+    const left = -clamp(w * fx - W / 2 + sx * mx, mx * .5, Math.max(mx * .5, w - W - mx * .5)), top = (H - h) * .5 - up - sy * my;
+    x.drawImage(im, left, top, w, h);
+    if (hd && clear > 0) { x.globalAlpha = clear; x.drawImage(hd, left, top, w, h); x.globalAlpha = 1; }
+    if (up) {
+      const g = x.createLinearGradient(0, top + h - H * .16, 0, top + h - 2);
+      g.addColorStop(0, 'rgba(20,26,43,0)'); g.addColorStop(1, '#141a2b');
+      x.fillStyle = g; x.fillRect(0, top + h - H * .16, W, H * .16 + 2);
     }
-  };
-  // Registered before the 3D, so in each frame the sheets move first and the worlds are drawn where the sheets now are
-  addEventListener('scroll', () => { tick ||= requestAnimationFrame(recede); }, { passive: true });
-  recede();
-}
+    x.restore();
+  }
 
-// The 3D loads after the words. If it can't run, the still pictures of the same worlds stay in place.
-const still = () => root.classList.remove('js');
-const canDraw = (() => {
-  try { const gl = document.createElement('canvas').getContext('webgl2'); gl?.getExtension('WEBGL_lose_context')?.loseContext(); return Boolean(gl); } catch { return false; }
-})();
-if (!canDraw) still();
-else document.fonts.ready.then(() => import('./stage')).then(({ createStage }) => {
-  const stage = createStage($<HTMLCanvasElement>('#stage'), calm);
-  set = stage.set;
-  root.classList.add('js', 'gl'); // 'js' again in case the six-second fallback in index.html already showed the stills
-  showLevel();
-  stage.onHold((name) => {
-    if (name === 'doorstep' && !calm) setTimeout(() => { if (!touched) showRoas(1); }, 900);
-    if (name === 'cricket' && !calm) setTimeout(() => { if (!bowled) bowl(); }, 700);
-  });
-}).catch(still);
+  function draw(now: number) {
+    requestAnimationFrame(draw);
+    const dt = clamp((now - last) / 1000, .001, .15), forced = window.rideAt, goal = forced ?? time(), was = cur, before = last;
+    last = now;
+    if (first || still || forced !== undefined) { cur = goal; vel = 0; first = false; }
+    else {
+      // a critically damped spring: wheel clicks blend into one glide that eases in as well as out
+      const k = coarse ? 16 : 9.5, e = Math.exp(-k * dt), d = cur - goal, c = vel + k * d;
+      cur = goal + (d + c * dt) * e; vel = (vel - k * c * dt) * e;
+      if (Math.abs(cur - goal) < .0002 && Math.abs(vel) < .002) { cur = goal; vel = 0; }
+      cur = clamp(cur, 0, N - .001);
+    }
+    const i = Math.floor(cur), f = cur - i, moving = Math.abs(cur - was) > .0004;
+    seek(cur);
+    if (moving) pace(now - before);
+    quiet = moving ? 0 : quiet + dt;
+    let resting = still || forced !== undefined;
+    if (!still && forced === undefined) {
+      // stop scrolling and the plane flies on a little, then rests on a moment that has a sharp picture
+      const lag = i ? .03 : 0, span = i ? .93 : .9, room = restAt(i, clamp((f - lag) / span)) * span + lag - f;
+      if (quiet > .2) { drift += (room - drift) * (1 - Math.exp(-dt * 2)); if (Math.abs(room - drift) < .0008) drift = room; resting = drift === room; }
+      else drift += (clamp(drift, 0, Math.max(0, room)) - drift) * (1 - Math.exp(-dt * 3));
+      // while it rests, the camera keeps creeping in
+      push += ((quiet > .2 ? .035 : 0) - push) * (1 - Math.exp(-dt * (quiet > .2 ? .15 : 2.5)));
+      // the camera leans into fast scrolling and shifts slightly with the pointer
+      const g = 1 - Math.exp(-dt * 4);
+      sx += (px - sx) * g; sy += (py - sy) * g;
+      lean += (clamp(vel * .012, -.013, .013) - lean) * g;
+      if (Math.abs(lean) < .00005) lean = 0;
+    }
+    const t = still ? restAt(i, S[i].rest) : clamp((f + drift - (i ? .03 : 0)) / (i ? .93 : .9));
+    const hd = quiet > .2 || still ? sharp(i, still || resting ? t : restAt(i, clamp((f - (i ? .03 : 0)) / (i ? .93 : .9)))) : null;
+    clear = still ? (hd ? 1 : 0) : clamp(clear + (resting && hd ? dt * 2.5 : -dt * 14));
+    if (hd) lastHd = hd;
+    const now_ = [cur.toFixed(5), t.toFixed(4), sx.toFixed(3), sy.toFixed(3), lean.toFixed(5), push.toFixed(5), clear.toFixed(2)].join();
+    if (now_ !== key || dirty || !settled()) {
+      key = now_; dirty = false;
+      paint(i, t, clear > 0 ? hd ?? lastHd : hd);
+      if (!still) { if (f > 1 - CUT && i < N - 1) cloud(x, W, H, i, (f - 1) / CUT); else if (f < CUT && i > 0) cloud(x, W, H, i - 1, f / CUT); }
+      ui(i, f);
+      feed();
+    }
+    if (quiet > 1) { if (!trimmed) { trim(); trimmed = true; } } else trimmed = false;
+  }
+
+  function text(e: HTMLElement, s: string) { if (e.textContent !== s) e.textContent = s; }
+  function ui(i: number, f: number) {
+    cards.forEach((c, k) => {
+      const here = k === i, enter = !here ? 0 : still || !k ? 1 : ss(.1, .27, f);
+      const leave = !here ? 1 : still || k === N - 1 ? 0 : k ? ss(.76, .87, f) : ss(.4, .56, f);
+      c.style.setProperty('--e', enter.toFixed(3)); c.style.setProperty('--l', leave.toFixed(3));
+      c.inert = enter < .5 || leave > .5;
+      c.style.visibility = enter < .01 || leave > .99 ? 'hidden' : 'visible';
+    });
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    root.style.setProperty('--h', String(i ? 0 : 1 - ss(.38, .58, f)));
+    root.style.setProperty('--p', String(clamp(cur / (N - 1))));
+    if (i === 1) {
+      const v = still ? 1.86 : 3.1 - 1.24 * ss(.24, .4, f);
+      text($('#roas'), v.toFixed(2) + 'x'); $('#roas').classList.toggle('hot', v < 1.87);
+      text($('#roasl'), v > 3.09 ? 'What Meta reports' : v > 1.87 ? 'Taking off the returns' : 'Likely, after returns');
+    }
+    if (i === 2) {
+      const g = still ? 1 : f;
+      balls.forEach((e, k) => { e.className = g >= [0, 0, 0, .54, .6, .44][k] ? 'on' : g > .26 && (k === 3 || k === 4) ? 'wait' : ''; });
+      text($('#link'), g < .26 ? 'Connected' : g < .42 ? 'Connection lost' : g < .6 ? 'Back, fetching what you missed' : 'Nothing missed');
+    }
+    if (i === 3) text($('#call'), still || f > .52 ? 'The next doctor picks up' : f > .32 ? 'No answer. Trying the next doctor' : 'Calling the duty doctor');
+    text($('#count'), i === 5 && !still ? String(Math.round(68 * ss(.1, .34, f))) : '68');
+  }
+
+  function jump(h: string, smooth: boolean) {
+    const k = stops.findIndex((s) => '#' + s.id === h);
+    if (k < 0) return false;
+    scrollTo({ top: tops[k] + (k ? (tops[k + 1] - tops[k]) * (k === N - 1 ? .7 : .5) : 0), behavior: smooth && !still ? 'smooth' : 'auto' });
+    history.replaceState(null, '', h);
+    return true;
+  }
+  const coarse = matchMedia('(pointer:coarse)').matches;
+  document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href^="#"]'); if (a && jump(a.getAttribute('href')!, true)) e.preventDefault(); });
+  if (!coarse) addEventListener('pointermove', (e) => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+  measure();
+  if (location.hash) requestAnimationFrame(() => jump(location.hash, false));
+  start(still, () => { dirty = true; });
+  requestAnimationFrame(draw);
+  root.classList.add('ready');
+}
