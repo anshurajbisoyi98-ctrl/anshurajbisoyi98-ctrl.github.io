@@ -34,7 +34,7 @@ function fly(x: CanvasRenderingContext2D) {
   }
 
   function paint(k: number, t: number, hd: HTMLImageElement | null) {
-    const s = S[k], im = picture(k, t) ?? hd;
+    const s = S[k], im = hd && clear >= 1 ? hd : picture(k, t) ?? hd;
     x.globalAlpha = 1;
     if (!im) { x.fillStyle = s.c[1]; x.fillRect(0, 0, W, H); return; }
     const q = Math.max(W / im.width, H / im.height) * (OVER + push), w = im.width * q, h = im.height * q;
@@ -53,7 +53,7 @@ function fly(x: CanvasRenderingContext2D) {
 
   function draw(now: number) {
     requestAnimationFrame(draw);
-    const dt = clamp((now - last) / 1000, .001, .05), forced = window.rideAt, goal = forced ?? time(), was = cur, before = last;
+    const dt = clamp((now - last) / 1000, .001, .15), forced = window.rideAt, goal = forced ?? time(), was = cur, before = last;
     last = now;
     if (first || still || forced !== undefined) { cur = goal; vel = 0; first = false; }
     else {
