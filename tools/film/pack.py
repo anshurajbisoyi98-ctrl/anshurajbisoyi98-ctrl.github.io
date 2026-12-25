@@ -3,7 +3,8 @@
     python tools/film/pack.py FRAMES [scene ...]
 
 FRAMES holds <scene>/<moment>.png, where moment is 0 to 1000000 (parts of the shot), and <scene>.json with the plane's
-tracked position. Writes public/film/<scene>0..3.js and src/scenes.json. Needs numpy and opencv-python-headless."""
+tracked position. FRAMES/hd/<scene>_<m>.png are 1920 wide pictures of moment m/58, shown when scrolling stops.
+Writes public/film/<scene>0..3.js, public/film/hd/ and src/scenes.json. Needs numpy and opencv-python-headless."""
 import base64, glob, json, os, sys
 import cv2, numpy as np
 
@@ -55,7 +56,11 @@ for q in sys.argv[2:] or CLOUD:
             f.write('pack(' + ','.join(json.dumps(a, separators=(',', ':')) for a in args) + ')')
     xs = [min(.85, max(.2, v[0])) if v[2] > 0 else .55 for v in json.load(open(f'{SRC}/{q}.json'))]
     xs = np.convolve(np.pad(xs, 9, 'edge'), np.ones(19) / 19, 'valid')
-    table[q] = dict(f=q, t=[round(int(os.path.basename(p)[:-4]) / 1e6, 5) for p in paths], rest=REST[q],
+    hd = sorted(int(os.path.basename(p)[len(q) + 1:-4]) for p in glob.glob(f'{SRC}/hd/{q}_*.png'))
+    os.makedirs(f'{ROOT}/public/film/hd', exist_ok=True)
+    for m in hd:
+        cv2.imwrite(f'{ROOT}/public/film/hd/{q}_{m}.webp', cv2.imread(f'{SRC}/hd/{q}_{m}.png'), [cv2.IMWRITE_WEBP_QUALITY, 82])
+    table[q] = dict(f=q, hd=hd, t=[round(int(os.path.basename(p)[:-4]) / 1e6, 5) for p in paths], rest=REST[q],
                     x=[round(float(v), 2) for v in xs[::6]] + [round(float(xs[-1]), 2)], c=CLOUD[q])
     print(q, len(ims), 'frames; no clean in-between at', [(n, round(float(b), 1)) for n, (b, g) in enumerate(gaps) if not g[1]])
     json.dump([table[k] for k in CLOUD if k in table], open(table_path, 'w'), separators=(',', ':'))

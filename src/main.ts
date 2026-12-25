@@ -1,5 +1,5 @@
 import './style.css';
-import { S, clamp, feed, onFrame, picture, pace, seek, settled, start, trim } from './film.ts';
+import { S, clamp, feed, pace, picture, restAt, seek, settled, sharp, start, trim } from './film.ts';
 import { cloud, ss } from './cloud.ts';
 
 declare global { interface Window { rideAt?: number } }
@@ -16,8 +16,8 @@ function fly(x: CanvasRenderingContext2D) {
   $('#world').append(cv);
   const stops = all('.stop'), cards = all('.slip'), dots = all('.map a'), N = stops.length;
   const balls = all('.balls i'), CUT = .15, OVER = still ? 1.002 : 1.045;
-  let tops: number[] = [], W = 0, H = 0, cur = 0, vel = 0, last = 0, first = true, drift = 0, quiet = 0, dirty = true, trimmed = false, key = '';
-  let px = 0, py = 0, sx = 0, sy = 0, lean = 0;
+  let tops: number[] = [], W = 0, H = 0, cur = 0, vel = 0, last = 0, first = true, drift = 0, quiet = 0, dirty = true, trimmed = false, key = '', lastHd: HTMLImageElement | null = null;
+  let px = 0, py = 0, sx = 0, sy = 0, lean = 0, push = 0, clear = 0;
 
   function measure() {
     const r = $('#world').getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5), w = r.width * d | 0, h = r.height * d | 0;
@@ -33,11 +33,11 @@ function fly(x: CanvasRenderingContext2D) {
     return 0;
   }
 
-  function paint(k: number, t: number) {
-    const s = S[k], im = picture(k, t);
+  function paint(k: number, t: number, hd: HTMLImageElement | null) {
+    const s = S[k], im = picture(k, t) ?? hd;
     x.globalAlpha = 1;
     if (!im) { x.fillStyle = s.c[1]; x.fillRect(0, 0, W, H); return; }
-    const q = Math.max(W / im.width, H / im.height) * OVER, w = im.width * q, h = im.height * q;
+    const q = Math.max(W / im.width, H / im.height) * (OVER + push), w = im.width * q, h = im.height * q;
     // on a phone the crop follows the plane, and the hangar picture moves up to clear its long card
     const up = W < H * 1.05 && s.f === 'hang' ? H * .2 : 0;
     if (up) { x.fillStyle = '#141a2b'; x.fillRect(0, 0, W, H); }
@@ -45,7 +45,9 @@ function fly(x: CanvasRenderingContext2D) {
     const mx = W * .01, my = H * .01;
     x.save();
     if (lean) { x.translate(W / 2, H / 2); x.rotate(lean); x.translate(-W / 2, -H / 2); }
-    x.drawImage(im, -clamp(w * fx - W / 2 + sx * mx, mx * .5, Math.max(mx * .5, w - W - mx * .5)), (H - h) * .5 - up - sy * my, w, h);
+    const left = -clamp(w * fx - W / 2 + sx * mx, mx * .5, Math.max(mx * .5, w - W - mx * .5)), top = (H - h) * .5 - up - sy * my;
+    x.drawImage(im, left, top, w, h);
+    if (hd && clear > 0) { x.globalAlpha = clear; x.drawImage(hd, left, top, w, h); x.globalAlpha = 1; }
     x.restore();
   }
 
@@ -65,22 +67,28 @@ function fly(x: CanvasRenderingContext2D) {
     seek(cur);
     if (moving) pace(now - before);
     quiet = moving ? 0 : quiet + dt;
+    let resting = still || forced !== undefined;
     if (!still && forced === undefined) {
-      // stop scrolling and the plane keeps flying a little, then holds
-      // (on a real frame, so nothing is caught halfway between two)
-      const lag = i ? .03 : 0, span = i ? .93 : .9, room = Math.max(0, onFrame(i, clamp((f + .13 * (1 - ss(.55, .8, f)) - lag) / span)) * span + lag - f);
-      drift += quiet > .25 ? (room - drift) * (1 - Math.exp(-dt * .32)) : (Math.min(drift, room) - drift) * (1 - Math.exp(-dt * 3));
+      // stop scrolling and the plane flies on a little, then rests on a moment that has a sharp picture
+      const lag = i ? .03 : 0, span = i ? .93 : .9, room = restAt(i, clamp((f - lag) / span), f < .6) * span + lag - f;
+      if (quiet > .2) { drift += (room - drift) * (1 - Math.exp(-dt * 2)); if (Math.abs(room - drift) < .0008) drift = room; resting = drift === room; }
+      else drift += (clamp(drift, 0, Math.max(0, room)) - drift) * (1 - Math.exp(-dt * 3));
+      // while it rests, the camera keeps creeping in
+      push += ((quiet > .2 ? .035 : 0) - push) * (1 - Math.exp(-dt * (quiet > .2 ? .15 : 2.5)));
       // the camera leans into fast scrolling and shifts slightly with the pointer
       const g = 1 - Math.exp(-dt * 4);
       sx += (px - sx) * g; sy += (py - sy) * g;
       lean += (clamp(vel * .012, -.013, .013) - lean) * g;
       if (Math.abs(lean) < .00005) lean = 0;
     }
-    const t = clamp((f + (still ? 0 : drift) - (i ? .03 : 0)) / (i ? .93 : .9));
-    const now_ = [cur.toFixed(5), t.toFixed(4), sx.toFixed(3), sy.toFixed(3), lean.toFixed(5)].join();
+    const t = still ? restAt(i, S[i].rest, false) : clamp((f + drift - (i ? .03 : 0)) / (i ? .93 : .9));
+    const hd = quiet > .2 || still ? sharp(i, still || resting ? t : restAt(i, clamp((f - (i ? .03 : 0)) / (i ? .93 : .9)), f < .6)) : null;
+    clear = still ? (hd ? 1 : 0) : clamp(clear + (resting && hd ? dt * 2.5 : -dt * 14));
+    if (hd) lastHd = hd;
+    const now_ = [cur.toFixed(5), t.toFixed(4), sx.toFixed(3), sy.toFixed(3), lean.toFixed(5), push.toFixed(5), clear.toFixed(2)].join();
     if (now_ !== key || dirty || !settled()) {
       key = now_; dirty = false;
-      paint(i, t);
+      paint(i, t, clear > 0 ? hd ?? lastHd : hd);
       if (!still) { if (f > 1 - CUT && i < N - 1) cloud(x, W, H, i, (f - 1) / CUT); else if (f < CUT && i > 0) cloud(x, W, H, i - 1, f / CUT); }
       ui(i, f);
       feed();

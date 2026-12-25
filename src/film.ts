@@ -1,7 +1,8 @@
 import scenes from './scenes.json';
 
-/** One place on the flight. `t` holds each frame's moment (0 to 1), `x` the plane's position across the picture. */
-export interface Scene { f: string; t: number[]; rest: number; x: number[]; c: string[] }
+/** One place on the flight. `t` holds each frame's moment (0 to 1), `x` the plane's position across the picture,
+ * `hd` the moments that also exist as a sharp full-HD picture (in 58ths of the shot). */
+export interface Scene { f: string; t: number[]; hd: number[]; rest: number; x: number[]; c: string[] }
 export const S: Scene[] = scenes;
 
 type Pic = HTMLImageElement & { ready?: boolean };
@@ -89,21 +90,45 @@ function find(k: number, t: number) {
   while (lo < hi) { const m = (lo + hi + 1) >> 1; if (a[m] <= t) lo = m; else hi = m - 1; }
   return lo;
 }
-/** The moment of the real frame nearest to t. */
-export function onFrame(k: number, t: number) {
-  const a = S[k].t, n = find(k, t);
-  return n < a.length - 1 && a[n + 1] - t < t - a[n] ? a[n + 1] : a[n];
+/** Where the plane comes to rest after stopping at moment t: a little further on while there's room, on a moment that has a sharp picture. */
+export function restAt(k: number, t: number, ahead: boolean) {
+  const a = S[k].hd.map((m) => m / 58), next = ahead ? a.find((m) => m > t + .03) : undefined;
+  if (next !== undefined) return next;
+  const near = a.reduce((b, m) => (Math.abs(m - t) < Math.abs(b - t) ? m : b), 9);
+  if (Math.abs(near - t) < .05) return near;
+  const f = S[k].t, n = find(k, t);
+  return n < f.length - 1 && f[n + 1] - t < t - f[n] ? f[n + 1] : f[n];
+}
+
+const sharps = new Map<string, Pic>();
+/** The full-HD picture of moment t, loaded only when the plane is about to rest there. */
+export function sharp(k: number, t: number): Pic | null {
+  if (lite) return null;
+  const m = S[k].hd.find((h) => Math.abs(h / 58 - t) < .0005);
+  if (m === undefined) return null;
+  const id = `${S[k].f}_${m}`;
+  let i = sharps.get(id);
+  if (!i) {
+    const p: Pic = i = new Image();
+    sharps.set(id, p);
+    if (sharps.size > 6) sharps.delete(sharps.keys().next().value!);
+    p.onload = () => { const end = () => { p.ready = true; changed(); }; p.decode().then(end, end); };
+    p.onerror = () => { setTimeout(() => sharps.delete(id), 3000); };
+    p.src = `${base}hd/${id}.webp`;
+  }
+  return i.ready ? i : null;
 }
 const ok = (k: number, n: number) => { const i = pics[k][n]; return i?.ready ? i : null; };
 
 // ---- the projector: moves the two nearest frames along their motion to the exact moment asked for, with shutter blur at speed
 const FRAG = `precision highp float;varying vec2 u;uniform sampler2D A,B,M;uniform float t,s,b,w;uniform vec2 px;
+float grain(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)-.5;}
 vec3 at(float k,vec4 m){return mix(texture2D(A,u-m.xy*k).rgb,texture2D(B,u-m.zw*(1.-k)).rgb,smoothstep(.15,.85,k));}
 void main(){vec4 m=(texture2D(M,u)*255.-128.)/127.*s*vec4(px,px);vec3 c;
 if(b<.02)c=at(t,m);else{c=vec3(0.);for(int i=0;i<7;i++)c+=at(t+(float(i)/6.-.5)*b,m);c/=7.;}
 if(w>0.){vec2 o=px*.9;vec3 n=mix(texture2D(A,u-m.xy*t+vec2(o.x,0.)).rgb+texture2D(A,u-m.xy*t-vec2(o.x,0.)).rgb+texture2D(A,u-m.xy*t+vec2(0.,o.y)).rgb+texture2D(A,u-m.xy*t-vec2(0.,o.y)).rgb,
 texture2D(B,u-m.zw*(1.-t)+vec2(o.x,0.)).rgb+texture2D(B,u-m.zw*(1.-t)-vec2(o.x,0.)).rgb+texture2D(B,u-m.zw*(1.-t)+vec2(0.,o.y)).rgb+texture2D(B,u-m.zw*(1.-t)-vec2(0.,o.y)).rgb,smoothstep(.15,.85,t))*.25;c+=(c-n)*w;}
-gl_FragColor=vec4(c,1.);}`;
+gl_FragColor=vec4(c+grain(gl_FragCoord.xy)*.022,1.);}`;
 const VERT = 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
 
 class Projector {
